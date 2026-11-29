@@ -1,0 +1,56 @@
+<header class="site-header">
+  <div class="container header__inner">
+    <!-- Marque -->
+    <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="{{ site.name }}, retour à l'accueil">
+      <img class="brand__logo" src="logo-vert.png" alt="" aria-hidden="true" />
+      <span class="brand__text">
+        <span class="brand__name">{{ site.name }}</span>
+        <span class="brand__role">{{ site.role }}</span>
+      </span>
+    </a>
+
+    <!-- Bouton menu mobile -->
+    <button
+      type="button"
+      class="header__burger"
+      [class.is-open]="menuOpen()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="primary-nav"
+      aria-label="Ouvrir le menu"
+      (click)="toggleMenu()"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- Navigation + CTA -->
+    <nav
+      id="primary-nav"
+      class="header__nav"
+      [class.is-open]="menuOpen()"
+      aria-label="Navigation principale"
+    >
+      <ul class="nav-list">
+        @for (link of links; track link.path) {
+          <li>
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="is-active"
+              [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+              (click)="closeMenu()"
+              >{{ link.label }}</a
+            >
+          </li>
+        }
+      </ul>
+
+      <a
+        class="btn -primary -sm header__cta"
+        routerLink="/contact"
+        routerLinkActive="is-current"
+        (click)="closeMenu()"
+      >
+        Prendre rendez-vous
+      </a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,105 @@
+<!-- ================= HERO · Éditorial ================= -->
+<section class="band hero">
+  <div class="container -editorial hero__inner">
+    <span class="eyebrow -on-dark hero__eyebrow">Gestalt-thérapie · Lyon 9 &amp; téléconsultation</span>
+    <h1 class="hero__title">Retrouver du mouvement là où l'on se sent bloqué·e</h1>
+    <p class="hero__subtitle">
+      Un accompagnement en Gestalt à l'écoute de ce que vous vivez, ici et maintenant, à votre
+      rythme et sans jugement.
+    </p>
+    <div class="actions -center hero__actions">
+      <a class="btn -on-dark" routerLink="/contact">Prendre rendez-vous</a>
+      <a class="btn -on-dark-outline" [href]="site.phoneHref">{{ site.phone }}</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Bienvenue ================= -->
+<section class="section container -narrow welcome">
+  <span class="eyebrow welcome__eyebrow">Bienvenue</span>
+  <p class="welcome__lead">
+    Vous traversez une période difficile, un doute, une transition, ou vous sentez simplement qu'il
+    est temps de prendre soin de vous&nbsp;: vous êtes au bon endroit.
+  </p>
+  <p class="welcome__text">
+    Je vous accueille dans un cadre bienveillant et sans jugement, au cœur de Lyon 9, dans le
+    quartier de Valmy. Ensemble, nous prenons le temps d'explorer ce que vous vivez, non pas pour
+    l'analyser à distance, mais pour le comprendre de l'intérieur et retrouver, pas à pas, votre
+    liberté d'agir et de choisir.
+  </p>
+</section>
+
+<!-- ================= Accompagnement — 3 blocs ================= -->
+<section class="section container -wide">
+  <h2 class="section-title">Comment je peux vous accompagner</h2>
+  <div class="grid -cols-3 support">
+    <article>
+      <div class="support__title">
+        <span class="support__num">1</span>
+        <h3>Un espace d'écoute</h3>
+      </div>
+      <p>
+        Un lieu où déposer ce qui pèse, être entendu·e sans être jugé·e, et mettre des mots sur ce
+        qui se joue pour vous.
+      </p>
+    </article>
+    <article>
+      <div class="support__title">
+        <span class="support__num">2</span>
+        <h3>Ici et maintenant</h3>
+      </div>
+      <p>
+        La Gestalt s'intéresse à ce que vous vivez dans le présent (vos ressentis, vos relations,
+        vos façons de fonctionner) pour ouvrir de nouveaux possibles.
+      </p>
+    </article>
+    <article>
+      <div class="support__title">
+        <span class="support__num">3</span>
+        <h3>Vers plus de liberté</h3>
+      </div>
+      <p>
+        Retrouver votre capacité à choisir, à ajuster vos relations et à avancer en accord avec ce
+        qui compte vraiment pour vous.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= Modalités — bande teal ================= -->
+<section class="band">
+  <div class="container -wide grid -cols-4 modalities">
+    <div>
+      <img class="modalities__icon" src="icon-cabinet.svg" alt="" aria-hidden="true" />
+      <div class="modalities__label">Au cabinet</div>
+      <p>{{ site.address.street }}, {{ site.address.postalCity }}<br />{{ site.address.area }}</p>
+    </div>
+    <div>
+      <img class="modalities__icon" src="icon-video.svg" alt="" aria-hidden="true" />
+      <div class="modalities__label">À distance</div>
+      <p>En téléconsultation,<br />où que vous soyez</p>
+    </div>
+    <div>
+      <img class="modalities__icon" src="icon-clock.svg" alt="" aria-hidden="true" />
+      <div class="modalities__label">Séances</div>
+      <p>Sur rendez-vous<br />{{ site.session.duration }}</p>
+    </div>
+    <div>
+      <img class="modalities__icon" src="icon-phone.svg" alt="" aria-hidden="true" />
+      <div class="modalities__label">Téléphone</div>
+      <p><a class="modalities__link" [href]="site.phoneHref">{{ site.phone }}</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA — premier pas ================= -->
+<section class="section -lg container -cta cta">
+  <h2 class="cta__title">Faire le premier pas</h2>
+  <p class="cta__text">
+    Un premier échange permet de faire connaissance et de voir si nous souhaitons cheminer ensemble.
+  </p>
+  <div class="actions -center">
+    <a class="btn -primary" routerLink="/contact">Prendre rendez-vous</a>
+    <a class="btn -outline" [href]="site.phoneHref">{{ site.phone }}</a>
+  </div>
+</section>

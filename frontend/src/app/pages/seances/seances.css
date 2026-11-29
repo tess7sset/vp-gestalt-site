@@ -1,0 +1,160 @@
+/* ---------- Déroulement : cadre photo à gauche, texte à droite ---------- */
+.seances-intro {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+.seances-intro__frame {
+  border-radius: 130px;
+  overflow: hidden;
+}
+.seances-intro__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 700px) {
+  .seances-intro {
+    grid-template-columns: 1fr;
+  }
+  .seances-intro__frame {
+    max-width: 320px;
+    aspect-ratio: 3 / 4;
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Repères pratiques ---------- */
+.facts {
+  --grid-gap: 24px;
+}
+.facts .card { padding: 28px 26px; }
+.facts__label {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+.facts p {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #3f4d47;
+}
+.facts__big {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+.facts__caption {
+  display: block;
+  margin-top: 4px;
+}
+
+/* ---------- Cabinet / distance ---------- */
+.places__title {
+  font-size: 27px;
+  margin-bottom: 22px;
+}
+.places {
+  --grid-gap: 56px;
+}
+.places__heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.places__icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+.places h3 { font-size: 21px; }
+.places__title-teal { color: var(--color-primary); }
+.places p {
+  margin-top: 12px;
+  color: var(--color-text-soft);
+  font-size: 16px;
+  line-height: 1.65;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* ---------- Confidentialité ---------- */
+.confid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+  background: var(--color-sage);
+  border-radius: 16px;
+  font-size: 16px;
+  color: #3f4d47;
+  text-align: center;
+}
+.confid__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+.confid__icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* ---------- Tarifs ---------- */
+.tarifs__title { font-size: 30px; }
+.tarifs__card {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 34px 36px;
+}
+.tarifs__name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.tarifs__sub {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+.tarifs__price {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 36px;
+  color: var(--color-primary);
+}
+.tarifs__note {
+  margin-top: 16px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.seances__cta {
+  margin-top: 30px;
+  text-align: center;
+}

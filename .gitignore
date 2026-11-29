@@ -1,0 +1,7 @@
+node_modules/
+.env
+dist/
+.vscode/
+
+# Secrets du formulaire de contact (mot de passe SMTP)
+mail-config.php

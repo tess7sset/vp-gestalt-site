@@ -1,0 +1,165 @@
+<!-- En-tête -->
+<section class="section -sm container -wide page-head">
+  <span class="eyebrow">Contact</span>
+  <h1 class="page-head__title">Prendre rendez-vous</h1>
+  <p class="lede contact__intro">
+    Vous souhaitez prendre rendez-vous pour un accompagnement en Gestalt à Lyon, au cabinet ou en
+    téléconsultation, ou simplement poser une question avant de vous lancer&nbsp;? N'hésitez pas à me
+    contacter. Je vous réponds dès que possible.
+  </p>
+</section>
+
+<section class="section -sm container -wide contact">
+  <!-- Coordonnées -->
+  <div class="contact__aside">
+    <div class="card -teal coords">
+      <h2>Mes coordonnées</h2>
+      <div class="coords__list">
+        <div>
+          <div class="coords__label">Cabinet</div>
+          <div class="coords__value">
+            {{ site.address.street }}, {{ site.address.postalCity }}<br />{{ site.address.area }}
+          </div>
+        </div>
+        <div>
+          <div class="coords__label">Téléphone</div>
+          <div class="coords__value">
+            <a class="coords__link" [href]="site.phoneHref">{{ site.phone }}</a>
+          </div>
+        </div>
+        <div>
+          <div class="coords__label">E-mail</div>
+          <div class="coords__value">
+            @if (site.email) {
+              <a class="coords__link" [href]="'mailto:' + site.email">{{ site.email }}</a>
+            } @else {
+              {{ site.emailPlaceholder }}
+            }
+          </div>
+        </div>
+        <div>
+          <div class="coords__label">Téléconsultation</div>
+          <div class="coords__value">Possible sur rendez-vous</div>
+        </div>
+        <div>
+          <div class="coords__label">Horaires</div>
+          <div class="coords__value">{{ site.legal.hoursPlaceholder }}</div>
+        </div>
+      </div>
+      <p class="coords__note">
+        Je suis souvent en consultation&nbsp;: laissez-moi un message ou un SMS, je vous rappelle.
+      </p>
+    </div>
+
+    <!-- Accès / carte -->
+    <div class="access">
+      <div class="mono access__label">Accès</div>
+      <iframe
+        class="access__map"
+        [src]="mapUrl"
+        title="Localisation du cabinet : {{ site.address.street }}, {{ site.address.postalCity }}"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+      <p class="access__note">
+        Métro D - arrêt Valmy (5 min à pied) <br>
+        Bus31, 45, 90, 102, 105, 119 | C14 <br>
+        Parking à proximité - Place Alfred de Vanderpol
+      </p>
+    </div>
+  </div>
+
+  <!-- Formulaire -->
+  <div class="card form-card">
+    @if (sent()) {
+      <div class="thanks">
+        <div class="thanks__check" aria-hidden="true">✓</div>
+        <h2>Merci pour votre message</h2>
+        <p>
+          Je vous réponds dès que possible. Pour une demande urgente, appelez le
+          <a [href]="site.phoneHref"><strong>{{ site.phone }}</strong></a
+          >.
+        </p>
+      </div>
+    } @else {
+      <form (submit)="submit($event)" novalidate>
+        <h2 class="form__title">Formulaire de contact</h2>
+        <p class="form__hint">Les champs marqués d'un * sont requis.</p>
+
+        <div class="form__fields">
+          <label class="field">
+            <span class="field__label">Nom *</span>
+            <input
+              type="text"
+              required
+              placeholder="Votre nom"
+              [value]="name()"
+              (input)="setValue(name, $event)"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field__label">E-mail *</span>
+            <input
+              type="email"
+              required
+              placeholder="vous@exemple.fr"
+              [value]="email()"
+              (input)="setValue(email, $event)"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Téléphone</span>
+            <input
+              type="tel"
+              placeholder="06 __ __ __ __"
+              [value]="phone()"
+              (input)="setValue(phone, $event)"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Votre message *</span>
+            <textarea
+              required
+              rows="5"
+              placeholder="Dites-moi en quelques mots ce qui vous amène…"
+              [value]="message()"
+              (input)="setValue(message, $event)"
+            ></textarea>
+          </label>
+
+          <label class="consent">
+            <input type="checkbox" required [checked]="rgpd()" (change)="setRgpd($event)" />
+            <span>J'accepte que mes informations soient utilisées pour être recontacté·e.</span>
+          </label>
+          
+          <input
+            class="form__hp"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+            [value]="website()"
+            (input)="setValue(website, $event)"
+          />
+
+          @if (error()) {
+            <p class="form__error" role="alert">{{ error() }}</p>
+          }
+
+          <button type="submit" class="btn -primary form__submit" [disabled]="sending()">
+            {{ sending() ? 'Envoi…' : 'Envoyer' }}
+          </button>
+
+          <p class="form__privacy">
+            En envoyant ce formulaire, vos données sont utilisées uniquement pour répondre à votre
+            demande et ne sont jamais transmises à des tiers.
+          </p>
+        </div>
+      </form>
+    }
+  </div>
+</section>

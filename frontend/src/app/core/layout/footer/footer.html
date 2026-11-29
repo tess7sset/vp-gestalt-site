@@ -1,0 +1,53 @@
+<footer class="site-footer">
+  <div class="container -wide footer__grid">
+    <!-- Marque + coordonnées -->
+    <div>
+      <div class="footer__brand">
+        <img class="footer__logo" src="logo-blanc.png" alt="" aria-hidden="true" />
+        <div>
+          <div class="footer__name">{{ site.name }}</div>
+          <div class="footer__role">{{ site.role }}</div>
+        </div>
+        <img
+          class="footer__flag"
+          src="pride-flag.png"
+          alt="Cabinet safe et inclusif pour les personnes LGBTQIA+"
+        />
+      </div>
+      <p class="footer__coords">
+        {{ site.address.street }}, {{ site.address.postalCity }} ({{ site.address.area }})<br />
+        {{ site.phone }} ·
+        <span>{{ site.email || site.emailPlaceholder }}</span><br />
+        Consultations au cabinet et en téléconsultation<br />
+        Formée à l'<a class="footer__school-link" href="https://gestalt.fr/" target="_blank" rel="noopener noreferrer">{{ site.school }}</a>
+      </p>
+    </div>
+
+    <!-- Navigation -->
+    <nav aria-label="Navigation de pied de page">
+      <div class="footer__label">Navigation</div>
+      <ul class="footer__links">
+        @for (link of links; track link.path) {
+          <li><a [routerLink]="link.path">{{ link.label }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <!-- Informations -->
+    <div>
+      <div class="footer__label">Informations</div>
+      <ul class="footer__links">
+        <li><a routerLink="/mentions-legales">Mentions légales</a></li>
+        <li><a routerLink="/mentions-legales" fragment="confidentialite">Politique de confidentialité</a></li>
+        <li><a routerLink="/contact">Prendre rendez-vous</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container -wide">
+    <p class="footer__note">
+      La Gestalt-thérapie est un accompagnement relationnel ; elle ne se substitue pas à un suivi
+      médical ou psychiatrique.
+    </p>
+  </div>
+</footer>

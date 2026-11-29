@@ -1,0 +1,82 @@
+/* Intro : cadre photo à gauche, texte à droite. La grille (donc le
+   centrage du bloc entier) reste isolée à cette section : elle n'a aucun
+   effet sur le centrage des sections suivantes. */
+.gestalt-intro {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+.gestalt-intro__frame {
+  border-radius: 150px;
+  overflow: hidden;
+}
+.gestalt-intro__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 700px) {
+  .gestalt-intro {
+    grid-template-columns: 1fr;
+  }
+  .gestalt-intro__frame {
+    max-width: 320px;
+    aspect-ratio: 3 / 4;
+    margin-inline: auto;
+  }
+}
+
+.repere__title {
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+
+.reperes {
+  --grid-gap: 18px;
+}
+.reperes .card {
+  padding: 26px 28px;
+}
+.reperes h3 {
+  font-size: 19px;
+  color: var(--color-primary);
+}
+.reperes p {
+  margin-top: 9px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--color-text-soft);
+}
+.reperes__wide {
+  grid-column: 1 / -1;
+}
+.reperes__wide p { color: #3f4d47; }
+
+/* Encadré « Bon à savoir » */
+.notice {
+  border-radius: 20px;
+  padding: 30px 34px;
+}
+.notice__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+}
+.notice__icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.notice p {
+  margin-top: 12px;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: #3f4d47;
+}

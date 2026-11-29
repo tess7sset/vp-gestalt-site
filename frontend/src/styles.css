@@ -1,0 +1,369 @@
+/* ==========================================================================
+   STYLES GLOBAUX — Site Valérie Petoton, Gestalt-praticienne
+   --------------------------------------------------------------------------
+   1. Design tokens (couleurs, typo, espacements, rayons)
+   2. Reset léger + styles de base
+   3. Utilitaires partagés (.container, .grid, .eyebrow, .card, .btn…)
+
+   Règle d'or : les composants n'utilisent QUE les variables sémantiques
+   (--color-*, --font-*…) et les classes utilitaires ci-dessous. Pour changer
+   la charte, on ne modifie que la section « Design tokens ».
+
+   Palette relevée sur la maquette (artefact « Site Valérie Petoton »).
+   ========================================================================== */
+
+:root {
+  /* ---------- Couleurs de marque ---------- */
+  --color-cream:        #faf6ef; /* fond de page */
+  --color-cream-card:   #fffdf8; /* cartes claires */
+  --color-sage:         #dde4d7; /* aplats vert doux (accents, encadrés) */
+  --color-teal:         #037172; /* couleur principale */
+  --color-teal-dark:    #024f50; /* survol */
+  --color-teal-darker:  #02393a; /* pied de page */
+  --color-ink:          #1f2e2c; /* texte & titres */
+
+  /* ---------- Rôles sémantiques ---------- */
+  --color-bg:              var(--color-cream);
+  --color-surface:         var(--color-cream-card);
+  --color-surface-accent:  var(--color-sage);
+  --color-border:          #ece3d3;
+
+  --color-primary:          var(--color-teal);
+  --color-primary-hover:    var(--color-teal-dark);
+  --color-primary-contrast: var(--color-cream);
+
+  /* Texte sur fond clair */
+  --color-text:        var(--color-ink);
+  --color-text-body:   #40504b; /* paragraphes */
+  --color-text-soft:   #4a5854; /* paragraphes secondaires */
+  --color-text-muted:  #7c8a83; /* petites mentions */
+
+  /* Texte sur fond teal foncé */
+  --color-on-dark:         #f2f6f5;
+  --color-on-dark-soft:    #dfeae8;
+  --color-on-dark-eyebrow: #a9cdcb;
+
+  /* Pied de page */
+  --color-footer-bg:    var(--color-teal-darker);
+  --color-footer-text:  #cfe0de;
+  --color-footer-label: #7fa9a7;
+  --color-footer-soft:  #a9c6c4;
+
+  /* ---------- Typographie ---------- */
+  --font-heading: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:    'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* ---------- Rayons & ombres ---------- */
+  --radius-sm:   12px;
+  --radius-md:   18px;
+  --radius-lg:   22px;
+  --radius-xl:   24px;
+  --radius-pill: 999px;
+
+  --shadow-card:  0 16px 30px -18px rgba(2, 79, 80, 0.35);
+  --shadow-float: 0 30px 60px -30px rgba(2, 79, 80, 0.4);
+
+  /* ---------- Layout ---------- */
+  --gutter: 32px;
+  --header-height: 77px;
+}
+
+/* ==========================================================================
+   RESET LÉGER
+   ========================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img, picture, svg, video { display: block; max-width: 100%; }
+
+input, button, textarea, select { font: inherit; color: inherit; }
+
+/* ==========================================================================
+   STYLES DE BASE
+   ========================================================================== */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { color: var(--color-primary-hover); }
+
+::selection { background: var(--color-teal); color: var(--color-cream); }
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   UTILITAIRES — Layout
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-w, 1200px);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container.-editorial { --container-w: 1000px; }
+.container.-cta       { --container-w: 900px; }
+.container.-narrow    { --container-w: 820px; }
+.container.-legal     { --container-w: 760px; }
+.container.-wide      { --container-w: 1120px; }
+
+/* Grilles responsives (colonnes → 1 sur mobile) */
+.grid {
+  display: grid;
+  gap: var(--grid-gap, 24px);
+}
+.grid.-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid.-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid.-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 900px) {
+  .grid.-cols-3,
+  .grid.-cols-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px) {
+  .grid.-cols-2,
+  .grid.-cols-3,
+  .grid.-cols-4 { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   UTILITAIRES — Composants récurrents
+   ========================================================================== */
+
+/* Sur-titre discret en capitales */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+.eyebrow.-on-dark { color: var(--color-on-dark-eyebrow); }
+
+/* Étiquette monospace */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Paragraphe d'introduction */
+.lede {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--color-text-body);
+}
+
+/* Carte */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 25px 25px;
+}
+.card.-sage {
+  background: var(--color-surface-accent);
+  border: none;
+}
+.card.-teal {
+  background: var(--color-teal);
+  border: none;
+  color: var(--color-on-dark);
+}
+.card.-teal h3 { color: var(--color-cream); }
+
+/* Bande pleine largeur teal */
+.band {
+  background: var(--color-teal);
+  color: var(--color-on-dark);
+}
+.band .eyebrow { color: var(--color-on-dark-eyebrow); }
+
+/* Rythme vertical de section */
+.section       { padding-block: 50px 40px; }
+.section.-lg   { padding-block: 80px 70px; }
+.section.-sm   { padding-block: 36px 20px; }
+
+/* Apparition douce des sections à l'arrivée sur une page (mêmes classes
+   .section / .band partout, donc même comportement sur toutes les pages).
+   .hero est exclu : son contenu (.hero__inner) a déjà sa propre entrée. */
+.section, .band:not(.hero) {
+  animation: floatUp 0.6s ease both;
+}
+.section:nth-of-type(2), .band:not(.hero):nth-of-type(2) { animation-delay: 0.08s; }
+.section:nth-of-type(3), .band:not(.hero):nth-of-type(3) { animation-delay: 0.16s; }
+.section:nth-of-type(4), .band:not(.hero):nth-of-type(4) { animation-delay: 0.24s; }
+.section:nth-of-type(5), .band:not(.hero):nth-of-type(5) { animation-delay: 0.32s; }
+.section:nth-of-type(6), .band:not(.hero):nth-of-type(6) { animation-delay: 0.4s; }
+.section:nth-of-type(7), .band:not(.hero):nth-of-type(7) { animation-delay: 0.48s; }
+.section:nth-of-type(8), .band:not(.hero):nth-of-type(8) { animation-delay: 0.56s; }
+
+/* En-tête de page (eyebrow + grand titre) */
+.page-head__title {
+  margin-top: 18px;
+  font-size: clamp(2.4rem, 5vw, 3.25rem);
+}
+
+/* Zone de texte courant */
+.prose h2 {
+  font-size: 27px;
+}
+.prose h2:not(:first-child) {
+  margin-top: 36px;
+}
+.prose p {
+  margin-top: 18px;
+  font-size: 17.5px;
+  line-height: 1.78;
+  color: var(--color-text-body);
+  text-align: justify;
+  hyphens: auto;
+}
+.prose strong { color: var(--color-text); }
+
+/* Liste à tirets teal */
+.dash-list {
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dash-list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: #3f4d47;
+}
+.dash-list li::before {
+  content: '•';
+  position: absolute;
+  left: 2px;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   BOUTONS (pills) — sur <a> comme sur <button>
+   Variantes : -primary · -outline · -on-dark · -on-dark-outline · -ghost
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 28px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease,
+    border-color .2s ease, transform .2s ease;
+}
+.btn.-sm { padding: 11px 20px; font-size: 14.5px; }
+
+.btn.-primary {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+.btn.-primary:hover { background: var(--color-primary-hover); color: var(--color-primary-contrast); }
+
+.btn.-outline {
+  color: var(--color-text);
+  border-color: #d9d0bf;
+}
+.btn.-outline:hover { border-color: var(--color-primary); color: var(--color-text); }
+
+.btn.-on-dark {
+  background: var(--color-cream);
+  color: var(--color-primary);
+}
+.btn.-on-dark:hover { transform: translateY(-2px); color: var(--color-primary); }
+
+.btn.-on-dark-outline {
+  color: var(--color-cream);
+  border-color: rgba(250, 246, 239, 0.4);
+}
+.btn.-on-dark-outline:hover { border-color: var(--color-cream); color: var(--color-cream); }
+
+.btn.-ghost {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: #cdd8cb;
+}
+.btn.-ghost:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+/* Groupe d'actions (CTA côte à côte) */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.actions.-center { justify-content: center; }
+
+/* Accessibilité */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+@media (max-width: 640px) {
+  :root { --gutter: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

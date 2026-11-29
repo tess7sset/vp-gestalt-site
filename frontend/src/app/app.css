@@ -1,0 +1,32 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.app-main {
+  flex: 1 0 auto;
+}
+
+/* Logo en filigrane, fixe (ne bouge pas au scroll), décentré à droite. */
+.bg-watermark {
+  position: fixed;
+  aspect-ratio: 1;
+  background-image: url('../assets/logo_valerie petoton_gestalt vert.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.05;
+  z-index: -1;
+  pointer-events: none;
+}
+.bg-watermark.-right {
+  top: 50%;
+  right: -10%;
+  width: min(52vw, 760px);
+  background-position: center 65%;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 640px) {
+  .bg-watermark { display: none; }
+}
