@@ -1,11 +1,11 @@
 import { SITE_INFO } from '../../core/site-info';
 import { defineContent } from '../../shared/content';
 
-const { address, phone, phoneHref, session } = SITE_INFO;
+const { phone, phoneHref, session } = SITE_INFO;
 
 export const HOME_CONTENT = defineContent({
   hero: {
-    eyebrow: 'Gestalt-thérapie · Lyon 9 & téléconsultation',
+    eyebrow: 'Gestalt-thérapie · Téléconsultation',
     heading: "Retrouver du mouvement là où l'on se sent bloqué·e",
     text: "Un accompagnement en Gestalt à l'écoute de ce que vous vivez, ici et maintenant, à votre rythme et sans jugement.",
   },
@@ -13,7 +13,7 @@ export const HOME_CONTENT = defineContent({
   welcome: {
     eyebrow: 'Bienvenue',
     lead: "Vous traversez une période difficile, un doute, une transition, ou vous sentez simplement qu'il est temps de prendre soin de vous : vous êtes au bon endroit.",
-    text: "Je vous accueille dans un cadre bienveillant et sans jugement, au cœur de Lyon 9, dans le quartier de Valmy. Ensemble, nous prenons le temps d'explorer ce que vous vivez, non pas pour l'analyser à distance, mais pour le comprendre de l'intérieur et retrouver, pas à pas, votre liberté d'agir et de choisir.",
+    text: "Je vous accueille en téléconsultation, dans un cadre bienveillant et sans jugement. Ensemble, nous prenons le temps d'explorer ce que vous vivez, non pas pour l'analyser à distance, mais pour le comprendre de l'intérieur et retrouver, pas à pas, votre liberté d'agir et de choisir.",
   },
 
   support: {
@@ -35,11 +35,6 @@ export const HOME_CONTENT = defineContent({
   },
 
   modalities: [
-    {
-      icon: 'icon-cabinet.svg',
-      label: 'Au cabinet',
-      text: `${address.street}, ${address.postalCity}\n${address.area}`,
-    },
     {
       icon: 'icon-video.svg',
       label: 'À distance',

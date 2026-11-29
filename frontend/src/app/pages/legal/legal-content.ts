@@ -1,7 +1,7 @@
 import { SITE_INFO } from '../../core/site-info';
 import { defineContent } from '../../shared/content';
 
-const { name, role, address, phone, email, legal } = SITE_INFO;
+const { name, role, phone, email, legal } = SITE_INFO;
 
 export const LEGAL_CONTENT = defineContent({
   head: { eyebrow: 'Informations légales', heading: 'Mentions légales & confidentialité' },
@@ -10,7 +10,6 @@ export const LEGAL_CONTENT = defineContent({
     title: 'Mentions légales',
     items: [
       { label: 'Éditrice du site :', text: `${name}, ${role} (micro-entreprise)` },
-      { label: 'Adresse :', text: `${address.street}, ${address.postalCity}` },
       { label: 'Contact :', text: `${phone} · __${email}__` },
       { label: 'SIRET :', text: `__${legal.siret}__` },
       { label: 'Directrice de la publication :', text: name },

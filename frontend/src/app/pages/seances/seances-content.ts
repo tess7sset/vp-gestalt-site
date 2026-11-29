@@ -1,7 +1,7 @@
 import { SITE_INFO } from '../../core/site-info';
 import { defineContent } from '../../shared/content';
 
-const { address, session } = SITE_INFO;
+const { session } = SITE_INFO;
 
 export const SEANCES_CONTENT = defineContent({
   head: { eyebrow: 'En pratique', heading: "Le déroulement d'une séance" },
@@ -33,19 +33,9 @@ export const SEANCES_CONTENT = defineContent({
   ],
 
   places: {
-    title: 'Au cabinet ou à distance',
-    items: [
-      {
-        icon: 'icon-cabinet.svg',
-        title: 'Au cabinet',
-        text: `${address.street}, ${address.postalCity} (${address.area}). Dans un espace calme et confidentiel.\n${address.access}`,
-      },
-      {
-        icon: 'icon-video.svg',
-        title: 'En téléconsultation',
-        text: "La séance se déroule par visioconférence, avec le même cadre d'écoute et de confidentialité qu'au cabinet. Une solution adaptée si vous êtes éloigné·e, en déplacement, ou que vous préférez le confort de chez vous. Il vous suffit d'un endroit tranquille et d'une connexion internet.",
-      },
-    ],
+    icon: 'icon-video.svg',
+    title: 'En téléconsultation',
+    text: "Les séances se déroulent par visioconférence, dans un cadre d'écoute et de confidentialité. Une solution adaptée où que vous soyez, en déplacement ou depuis le confort de chez vous. Il vous suffit d'un endroit tranquille et d'une connexion internet.",
   },
 
   confidentiality: {
@@ -56,7 +46,7 @@ export const SEANCES_CONTENT = defineContent({
   prices: {
     title: 'Tarifs',
     name: `Séance individuelle · ${session.duration}`,
-    detail: 'Au cabinet ou en téléconsultation',
+    detail: 'En téléconsultation',
     price: session.price,
     note: "Règlement par virement ou en espèces. Certaines mutuelles proposent un remboursement partiel, n'hésitez pas à vous renseigner auprès de la vôtre.",
   },

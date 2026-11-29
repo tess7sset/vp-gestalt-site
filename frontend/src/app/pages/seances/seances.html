@@ -26,19 +26,14 @@
   </div>
 </section>
 
-<!-- Cabinet / distance -->
-<section class="section container -wide">
-  <h2 class="places__title">{{ content.places.title }}</h2>
-  <div class="grid -cols-2 places">
-    @for (place of content.places.items; track place.title) {
-      <div class="places__item">
-        <div class="places__heading">
-          <img class="places__icon" [src]="place.icon" alt="" aria-hidden="true" />
-          <h3 class="places__title-teal">{{ place.title }}</h3>
-        </div>
-        <p [appText]="place.text"></p>
-      </div>
-    }
+<!-- Téléconsultation -->
+<section class="section container -narrow">
+  <div class="places">
+    <div class="places__heading">
+      <img class="places__icon" [src]="content.places.icon" alt="" aria-hidden="true" />
+      <h2 class="places__title">{{ content.places.title }}</h2>
+    </div>
+    <p [appText]="content.places.text"></p>
   </div>
 </section>
 

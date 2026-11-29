@@ -1,5 +1,5 @@
 /**
- * Informations du cabinet, centralisées ici (source unique de vérité).
+ * Informations du site, centralisées ici (source unique de vérité).
  * Le SIRET sera à renseigner dès sa réception.
  */
 export const SITE_INFO = {
@@ -10,14 +10,6 @@ export const SITE_INFO = {
   phoneHref: 'tel:0698223670',
 
   email: 'petoton.valerie@gestalt-lyon.com',
-
-  address: {
-    street: '16 rue Cottin',
-    postalCity: '69009 Lyon',
-    area: 'quartier Valmy',
-    access:
-      'Métro D - arrêt Valmy (5 min à pied)\nBus31, 45, 90, 102, 105, 119 | C14\nParking à proximité - Place Alfred de Vanderpol',
-  },
 
   session: {
     duration: '45 minutes',

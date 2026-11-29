@@ -1,23 +1,22 @@
 # Valérie Petoton, Gestalt-praticienne
 
-> Site professionnel de Valérie Petoton, Gestalt-praticienne à Lyon 9 (quartier Valmy, France),
-> qui reçoit au cabinet et en téléconsultation. La Gestalt-thérapie est une approche humaniste de
+> Site professionnel de Valérie Petoton, Gestalt-praticienne qui accompagne ses client·es
+> uniquement en téléconsultation (visioconférence). La Gestalt-thérapie est une approche humaniste de
 > l'accompagnement, centrée sur ce que la personne vit ici et maintenant (ressentis, relations,
 > façons de fonctionner), et non sur un diagnostic ou une analyse à distance. Elle ne pose pas de
 > diagnostic médical et ne se substitue pas à un suivi médical ou psychiatrique.
 
-Coordonnées : 16 rue Cottin, 69009 Lyon (quartier Valmy) · 06 98 22 36 70 ·
-petoton.valerie@gestalt-lyon.com. Séances de 45 minutes, 70 €, en moyenne tous les 15 jours,
-au cabinet ou par visioconférence. Formation : IFAS – École Humaniste de Gestalt.
+Coordonnées : 06 98 22 36 70 · petoton.valerie@gestalt-lyon.com. Séances de 45 minutes, 70 €,
+en moyenne tous les 15 jours, en téléconsultation. Formation : IFAS – École Humaniste de Gestalt.
 
 ## Pages
 
-- [Accueil](https://gestalt-lyon.com/) : présentation générale du cabinet et de l'approche.
+- [Accueil](https://gestalt-lyon.com/) : présentation générale de l'accompagnement et de l'approche.
 - [La Gestalt-thérapie](https://gestalt-lyon.com/la-gestalt) : ce qu'est la Gestalt, ses repères
   (ici et maintenant, conscience, relation, responsabilité, ajustement créateur), pour qui.
 - [Qui suis-je](https://gestalt-lyon.com/qui-suis-je) : parcours et formation de Valérie Petoton.
 - [Séances & tarifs](https://gestalt-lyon.com/seances-tarifs) : déroulement d'une séance, durée,
-  fréquence, tarifs, modalités au cabinet ou en téléconsultation.
+  fréquence, tarifs, modalités de la téléconsultation.
 - [FAQ](https://gestalt-lyon.com/faq) : questions fréquentes sur la thérapie, la Gestalt et les séances.
 - [Contact](https://gestalt-lyon.com/contact) : formulaire de contact et coordonnées.
 - [Mentions légales](https://gestalt-lyon.com/mentions-legales) : mentions légales et politique de

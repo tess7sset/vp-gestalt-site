@@ -30,7 +30,7 @@ export class App {
   );
 
   constructor() {
-    // Données structurées du cabinet (identité du site, pas propre à une route).
+    // Données structurées de l'activité (identité du site, pas propre à une route).
     this.seo.setJsonLd('structured-data', STRUCTURED_DATA);
 
     // Met à jour meta description, canonical et Open Graph/Twitter à chaque navigation,

@@ -56,7 +56,7 @@ export const GESTALT_CONTENT = defineContent({
     title: 'Ce que cet accompagnement peut vous apporter',
     paragraphs: [
       "Mieux comprendre ce qui se joue pour vous, apaiser ce qui fait souffrir, retrouver de l'élan et de la clarté, et développer des relations plus ajustées, à vous-même comme aux autres.",
-      "Je vous propose la Gestalt-thérapie à mon cabinet du quartier de Valmy (Lyon 9), ainsi qu'en téléconsultation.",
+      'Je vous propose la Gestalt-thérapie en téléconsultation.',
     ],
   },
 

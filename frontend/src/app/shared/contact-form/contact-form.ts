@@ -54,7 +54,7 @@ export class ContactForm {
 
   /**
    * Envoie le formulaire au script PHP (hébergé sur IONOS), qui transmet
-   * l'e-mail à la boîte du cabinet. Le remerciement ne s'affiche qu'en cas
+   * l'e-mail à ma boîte de réception. Le remerciement ne s'affiche qu'en cas
    * de succès réel ; une erreur reste dans le formulaire pour réessayer.
    */
   protected async submit(event: Event): Promise<void> {

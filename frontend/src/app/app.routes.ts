@@ -13,10 +13,10 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
-    title: `${BRAND} · Lyon 9 & téléconsultation`,
+    title: `${BRAND} · Téléconsultation`,
     data: {
       description:
-        "Valérie Petoton, Gestalt-praticienne à Lyon 9 (quartier Valmy) et en téléconsultation. Un accompagnement à l'écoute de ce que vous vivez, ici et maintenant.",
+        "Valérie Petoton, Gestalt-praticienne en téléconsultation. Un accompagnement à l'écoute de ce que vous vivez, ici et maintenant.",
     },
   },
   {
@@ -43,7 +43,7 @@ export const routes: Routes = [
     title: `Séances & tarifs · ${BRAND}`,
     data: {
       description:
-        'Déroulement, durée et tarifs des séances de Gestalt-thérapie avec Valérie Petoton, au cabinet à Lyon 9 (quartier Valmy) ou en téléconsultation.',
+        'Déroulement, durée et tarifs des séances de Gestalt-thérapie avec Valérie Petoton, en téléconsultation (visioconférence).',
     },
   },
   {
@@ -70,7 +70,7 @@ export const routes: Routes = [
     title: `Mentions légales · ${BRAND}`,
     data: {
       description:
-        'Mentions légales et politique de confidentialité du site de Valérie Petoton, Gestalt-praticienne à Lyon 9.',
+        'Mentions légales et politique de confidentialité du site de Valérie Petoton, Gestalt-praticienne.',
     },
   },
   { path: '**', redirectTo: '' },

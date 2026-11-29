@@ -25,20 +25,6 @@
       <p class="coords__note" [appText]="content.coords.note"></p>
       <app-social-links class="coords__social" />
     </div>
-
-    <!-- Accès / carte -->
-    <div class="access">
-      <div class="mono access__label">{{ content.access.title }}</div>
-      <iframe
-        class="access__map"
-        [src]="mapUrl"
-        [title]="content.access.mapTitle"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen
-      ></iframe>
-      <p class="access__note" [appText]="content.access.text"></p>
-    </div>
   </div>
 
   <app-contact-form />

@@ -30,7 +30,7 @@
 
 <!-- ================= Modalités — bande teal ================= -->
 <section class="band">
-  <div class="container -wide grid -cols-4 modalities">
+  <div class="container -wide grid -cols-3 modalities">
     @for (item of content.modalities; track item.label) {
       <app-modality [icon]="item.icon" [label]="item.label" [text]="item.text" [href]="item.href" />
     }
