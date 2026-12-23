@@ -4,8 +4,8 @@ import { Meta } from '@angular/platform-browser';
 /** Domaine de production, pour les URLs absolues (canonical, Open Graph, sitemap). */
 export const SITE_URL = 'https://gestalt-lyon.com';
 
-/** Image partagée par défaut (Open Graph / Twitter Card), tant qu'aucune image dédiée n'existe. */
-const DEFAULT_SHARE_IMAGE = `${SITE_URL}/portrait.jpg`;
+/** Image de partage (Open Graph / Twitter Card), 1200 × 630 px. */
+const DEFAULT_SHARE_IMAGE = `${SITE_URL}/partage.jpg`;
 
 /**
  * Centralise les balises meta qui changent à chaque page (description, canonical,
@@ -30,6 +30,8 @@ export class Seo {
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:image', content: DEFAULT_SHARE_IMAGE });
+    this.meta.updateTag({ property: 'og:image:width', content: '1200' });
+    this.meta.updateTag({ property: 'og:image:height', content: '630' });
 
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ name: 'twitter:title', content: pageTitle });
