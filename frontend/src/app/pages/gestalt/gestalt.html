@@ -1,37 +1,22 @@
 <!-- En-tête -->
-<app-page-head eyebrow="L'approche" heading="La Gestalt-thérapie" />
+<app-page-head [eyebrow]="content.head.eyebrow" [heading]="content.head.heading" />
 
-<!-- Qu'est-ce que la Gestalt : cadre photo + texte, la photo prend toute la hauteur du texte -->
-<app-photo-intro src="gestalt_seance.jpg" alt="Séance de Gestalt">
-  <h2>Qu'est-ce que la Gestalt&nbsp;?</h2>
-  <p>
-    La Gestalt-thérapie est une approche humaniste de l'accompagnement, née dans les années 1950.
-    Plutôt que de chercher seulement «&nbsp;pourquoi&nbsp;» les choses se sont passées ainsi, elle
-    s'intéresse au <strong>comment</strong>&nbsp;: comment vous vivez les situations aujourd'hui,
-    comment vous entrez en relation, comment se manifestent vos émotions et vos besoins dans
-    l'instant présent.
-  </p>
-  <p>
-    La conviction de fond de la Gestalt  est simple&nbsp;: nous existons toujours en lien avec un environnement,
-    fait de personnes, d'un contexte, d'une histoire. C'est à la frontière de ce contact, entre soi et le
-    monde, que se jouent nos difficultés… mais aussi nos ressources pour les dépasser.
-  </p>
-  <p>
-    Je pratique une <strong>Gestalt intégrative</strong>, telle qu'elle est transmise à l'<app-school-link />&nbsp;:
-    une approche qui associe les fondements de la Gestalt à des apports complémentaires (regard sur
-    l'attachement, pratiques de centrage et de présence, apports des neurosciences), toujours au
-    service de la personne et de son cheminement.
-  </p>
+<!-- Qu'est-ce que la Gestalt -->
+<app-photo-intro [src]="content.intro.photo.src" [alt]="content.intro.photo.alt">
+  <h2>{{ content.intro.title }}</h2>
+  @for (paragraph of content.intro.paragraphs; track $index) {
+    <p [appText]="paragraph"></p>
+  }
 </app-photo-intro>
 
-<!-- Les repères -->
+<!-- Les repères (le dernier en pleine largeur) -->
 <section class="section container -wide">
-  <h2 class="repere__title">Les repères de cette approche</h2>
+  <h2 class="repere__title">{{ content.reperes.title }}</h2>
   <div class="grid -cols-2 reperes">
-    @for (repere of reperes; track repere.title) {
+    @for (repere of content.reperes.items; track repere.title) {
       <div class="card" [class.-sage]="$last" [class.reperes__wide]="$last">
         <h3>{{ repere.title }}</h3>
-        <p>{{ repere.text }}</p>
+        <p [appText]="repere.text"></p>
       </div>
     }
   </div>
@@ -39,26 +24,21 @@
 
 <!-- Pour qui, pour quoi -->
 <section class="section container -narrow prose">
-  <h2>Pour qui, pour quoi&nbsp;?</h2>
-  <p>La Gestalt peut vous accompagner, notamment, lorsque vous traversez&nbsp;:</p>
+  <h2>{{ content.situations.title }}</h2>
+  <p [appText]="content.situations.text"></p>
   <ul class="dash-list">
-    @for (situation of situations; track situation) {
-      <li>{{ situation }}</li>
+    @for (situation of content.situations.items; track $index) {
+      <li [appText]="situation"></li>
     }
   </ul>
 </section>
 
 <!-- Ce que ça apporte -->
 <section class="section -sm container -narrow prose">
-  <h2>Ce que cet accompagnement peut vous apporter</h2>
-  <p>
-    Mieux comprendre ce qui se joue pour vous, apaiser ce qui fait souffrir, retrouver de l'élan et
-    de la clarté, et développer des relations plus ajustées, à vous-même comme aux autres.
-  </p>
-  <p>
-    Je vous propose la Gestalt-thérapie à mon cabinet du quartier de Valmy (Lyon 9), ainsi qu'en
-    téléconsultation.
-  </p>
+  <h2>{{ content.benefits.title }}</h2>
+  @for (paragraph of content.benefits.paragraphs; track $index) {
+    <p [appText]="paragraph"></p>
+  }
 </section>
 
 <!-- Bon à savoir -->
@@ -66,19 +46,15 @@
   <div class="card -sage notice">
     <div class="mono notice__label">
       <app-info-icon />
-      Bon à savoir
+      {{ content.notice.title }}
     </div>
-    <p>
-      La Gestalt-thérapie est un accompagnement relationnel. Elle ne pose pas de diagnostic médical
-      et ne se substitue pas à un suivi médical ou psychiatrique. En cas de besoin, elle peut
-      s'inscrire en complément d'un tel suivi.
-    </p>
+    <p [appText]="content.notice.text"></p>
   </div>
 </section>
 
 <!-- CTA -->
 <section class="section -sm container -narrow">
   <div class="actions -center">
-    <a class="btn -primary" routerLink="/contact">Prendre rendez-vous</a>
+    <a class="btn -primary" routerLink="/contact">{{ cta }}</a>
   </div>
 </section>

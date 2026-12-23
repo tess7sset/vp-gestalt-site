@@ -2,57 +2,53 @@
   @if (sent()) {
     <div class="thanks">
       <div class="thanks__check" aria-hidden="true">✓</div>
-      <h2>Merci pour votre message</h2>
-      <p>
-        Je vous réponds dès que possible. Pour une demande urgente, appelez le
-        <a [href]="site.phoneHref"><strong>{{ site.phone }}</strong></a
-        >.
-      </p>
+      <h2>{{ content.thanks.title }}</h2>
+      <p [appText]="content.thanks.text"></p>
     </div>
   } @else {
     <form (submit)="submit($event)" novalidate>
-      <h2 class="form__title">Formulaire de contact</h2>
-      <p class="form__hint">Les champs marqués d'un * sont requis.</p>
+      <h2 class="form__title">{{ content.title }}</h2>
+      <p class="form__hint">{{ content.hint }}</p>
 
       <div class="form__fields">
         <label class="field">
-          <span class="field__label">Nom *</span>
+          <span class="field__label">{{ content.fields.name.label }}</span>
           <input
             type="text"
             required
-            placeholder="Votre nom"
+            [placeholder]="content.fields.name.placeholder"
             [value]="name()"
             (input)="setValue(name, $event)"
           />
         </label>
 
         <label class="field">
-          <span class="field__label">E-mail *</span>
+          <span class="field__label">{{ content.fields.email.label }}</span>
           <input
             type="email"
             required
-            placeholder="vous@exemple.fr"
+            [placeholder]="content.fields.email.placeholder"
             [value]="email()"
             (input)="setValue(email, $event)"
           />
         </label>
 
         <label class="field">
-          <span class="field__label">Téléphone</span>
+          <span class="field__label">{{ content.fields.phone.label }}</span>
           <input
             type="tel"
-            placeholder="06 __ __ __ __"
+            [placeholder]="content.fields.phone.placeholder"
             [value]="phone()"
             (input)="setValue(phone, $event)"
           />
         </label>
 
         <label class="field">
-          <span class="field__label">Votre message *</span>
+          <span class="field__label">{{ content.fields.message.label }}</span>
           <textarea
             required
             rows="5"
-            placeholder="Dites-moi en quelques mots ce qui vous amène…"
+            [placeholder]="content.fields.message.placeholder"
             [value]="message()"
             (input)="setValue(message, $event)"
           ></textarea>
@@ -60,7 +56,7 @@
 
         <label class="consent">
           <input type="checkbox" required [checked]="rgpd()" (change)="setRgpd($event)" />
-          <span>J'accepte que mes informations soient utilisées pour être recontacté·e.</span>
+          <span>{{ content.consent }}</span>
         </label>
 
         <input
@@ -78,13 +74,10 @@
         }
 
         <button type="submit" class="btn -primary form__submit" [disabled]="sending()">
-          {{ sending() ? 'Envoi…' : 'Envoyer' }}
+          {{ sending() ? content.sending : content.submit }}
         </button>
 
-        <p class="form__privacy">
-          En envoyant ce formulaire, vos données sont utilisées uniquement pour répondre à votre
-          demande et ne sont jamais transmises à des tiers.
-        </p>
+        <p class="form__privacy" [appText]="content.privacy"></p>
       </div>
     </form>
   }

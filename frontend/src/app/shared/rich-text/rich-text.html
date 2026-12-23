@@ -1,0 +1,9 @@
+<!-- prettier-ignore -->
+@for (part of parts(); track $index) {@switch (part.type) {
+@case ('bold') {<strong>{{ part.value }}</strong>}
+@case ('mono') {<span class="mono-inline">{{ part.value }}</span>}
+@case ('break') {<br />}
+@case ('school') {<app-school-link />}
+@case ('phone') {<a [href]="site.phoneHref"><strong>{{ site.phone }}</strong></a>}
+@default {<ng-container>{{ part.value }}</ng-container>}
+}}

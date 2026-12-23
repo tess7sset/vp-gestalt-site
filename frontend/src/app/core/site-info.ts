@@ -17,6 +17,8 @@ export const SITE_INFO = {
     street: '16 rue Cottin',
     postalCity: '69009 Lyon',
     area: 'quartier Valmy',
+    access:
+      'Métro D - arrêt Valmy (5 min à pied)\nBus31, 45, 90, 102, 105, 119 | C14\nParking à proximité - Place Alfred de Vanderpol',
   },
 
   session: {

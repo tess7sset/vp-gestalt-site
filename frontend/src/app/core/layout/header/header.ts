@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
+import { COMMON_CONTENT } from '../../common-content';
 import { NAV_LINKS } from '../../navigation';
 import { SITE_INFO } from '../../site-info';
 
@@ -13,6 +14,7 @@ import { SITE_INFO } from '../../site-info';
 export class Header {
   protected readonly links = NAV_LINKS;
   protected readonly site = SITE_INFO;
+  protected readonly cta = COMMON_CONTENT.cta;
 
   /** Ouverture du menu mobile. */
   protected readonly menuOpen = signal(false);

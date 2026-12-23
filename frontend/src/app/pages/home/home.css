@@ -78,8 +78,6 @@
   justify-items: center;
   text-align: center;
 }
-.modalities__link { color: var(--color-cream); }
-.modalities__link:hover { color: #fff; }
 
 /* ---------- CTA premier pas ---------- */
 .cta {

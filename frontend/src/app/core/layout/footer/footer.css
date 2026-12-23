@@ -54,7 +54,6 @@
   --school-link-color: var(--color-cream);
 }
 
-.mono-inline { font-family: var(--font-mono); }
 .footer__social {
   display: block;
   margin: 12px 0 0 -11px;

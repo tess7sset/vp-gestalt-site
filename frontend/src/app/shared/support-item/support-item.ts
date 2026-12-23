@@ -1,7 +1,10 @@
 import { Component, input } from '@angular/core';
 
+import { RichText } from '../rich-text/rich-text';
+
 @Component({
   selector: 'app-support-item',
+  imports: [RichText],
   templateUrl: './support-item.html',
   styleUrl: './support-item.css',
 })

@@ -1,14 +1,16 @@
 import { Component, signal } from '@angular/core';
 
-import { SITE_INFO } from '../../core/site-info';
+import { RichText } from '../rich-text/rich-text';
+import { CONTACT_FORM_CONTENT } from './contact-form-content';
 
 @Component({
   selector: 'app-contact-form',
+  imports: [RichText],
   templateUrl: './contact-form.html',
   styleUrl: './contact-form.css',
 })
 export class ContactForm {
-  protected readonly site = SITE_INFO;
+  protected readonly content = CONTACT_FORM_CONTENT;
 
   /** Champs du formulaire (state local, sans dépendance à FormsModule). */
   protected readonly name = signal('');
@@ -64,7 +66,7 @@ export class ContactForm {
     this.error.set(null);
 
     if (!this.isValid()) {
-      this.error.set('Merci de remplir les champs requis (nom, e-mail valide, message, consentement).');
+      this.error.set(this.content.errors.invalid);
       return;
     }
 
@@ -94,9 +96,7 @@ export class ContactForm {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     } catch {
-      this.error.set(
-        `Une erreur est survenue lors de l'envoi. Vous pouvez réessayer, ou me contacter directement au ${this.site.phone}.`,
-      );
+      this.error.set(this.content.errors.send);
     } finally {
       this.sending.set(false);
     }

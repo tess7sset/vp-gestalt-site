@@ -1,14 +1,11 @@
 <!-- ================= HERO · Éditorial ================= -->
 <section class="band hero">
   <div class="container -editorial hero__inner">
-    <span class="eyebrow -on-dark hero__eyebrow">Gestalt-thérapie · Lyon 9 &amp; téléconsultation</span>
-    <h1 class="hero__title">Retrouver du mouvement là où l'on se sent bloqué·e</h1>
-    <p class="hero__subtitle">
-      Un accompagnement en Gestalt à l'écoute de ce que vous vivez, ici et maintenant, à votre
-      rythme et sans jugement.
-    </p>
+    <span class="eyebrow -on-dark hero__eyebrow">{{ content.hero.eyebrow }}</span>
+    <h1 class="hero__title">{{ content.hero.heading }}</h1>
+    <p class="hero__subtitle" [appText]="content.hero.text"></p>
     <div class="actions -center hero__actions">
-      <a class="btn -on-dark" routerLink="/contact">Prendre rendez-vous</a>
+      <a class="btn -on-dark" routerLink="/contact">{{ cta }}</a>
       <a class="btn -on-dark-outline" [href]="site.phoneHref">{{ site.phone }}</a>
     </div>
   </div>
@@ -16,24 +13,16 @@
 
 <!-- ================= Bienvenue ================= -->
 <section class="section container -narrow welcome">
-  <span class="eyebrow welcome__eyebrow">Bienvenue</span>
-  <p class="welcome__lead">
-    Vous traversez une période difficile, un doute, une transition, ou vous sentez simplement qu'il
-    est temps de prendre soin de vous&nbsp;: vous êtes au bon endroit.
-  </p>
-  <p class="welcome__text">
-    Je vous accueille dans un cadre bienveillant et sans jugement, au cœur de Lyon 9, dans le
-    quartier de Valmy. Ensemble, nous prenons le temps d'explorer ce que vous vivez, non pas pour
-    l'analyser à distance, mais pour le comprendre de l'intérieur et retrouver, pas à pas, votre
-    liberté d'agir et de choisir.
-  </p>
+  <span class="eyebrow welcome__eyebrow">{{ content.welcome.eyebrow }}</span>
+  <p class="welcome__lead" [appText]="content.welcome.lead"></p>
+  <p class="welcome__text" [appText]="content.welcome.text"></p>
 </section>
 
 <!-- ================= Accompagnement — 3 blocs ================= -->
 <section class="section container -wide">
-  <h2 class="section-title">Comment je peux vous accompagner</h2>
+  <h2 class="section-title">{{ content.support.title }}</h2>
   <div class="grid -cols-3 support">
-    @for (item of supportItems; track item.title) {
+    @for (item of content.support.items; track item.title) {
       <app-support-item [num]="$index + 1" [title]="item.title" [text]="item.text" />
     }
   </div>
@@ -42,29 +31,18 @@
 <!-- ================= Modalités — bande teal ================= -->
 <section class="band">
   <div class="container -wide grid -cols-4 modalities">
-    <app-modality icon="icon-cabinet.svg" label="Au cabinet">
-      {{ site.address.street }}, {{ site.address.postalCity }}<br />{{ site.address.area }}
-    </app-modality>
-    <app-modality icon="icon-video.svg" label="À distance">
-      En téléconsultation,<br />où que vous soyez
-    </app-modality>
-    <app-modality icon="icon-clock.svg" label="Séances">
-      Sur rendez-vous<br />{{ site.session.duration }}
-    </app-modality>
-    <app-modality icon="icon-phone.svg" label="Téléphone">
-      <a class="modalities__link" [href]="site.phoneHref">{{ site.phone }}</a>
-    </app-modality>
+    @for (item of content.modalities; track item.label) {
+      <app-modality [icon]="item.icon" [label]="item.label" [text]="item.text" [href]="item.href" />
+    }
   </div>
 </section>
 
 <!-- ================= CTA — premier pas ================= -->
 <section class="section -lg container -cta cta">
-  <h2 class="cta__title">Faire le premier pas</h2>
-  <p class="cta__text">
-    Un premier échange permet de faire connaissance et de voir si nous souhaitons cheminer ensemble.
-  </p>
+  <h2 class="cta__title">{{ content.firstStep.title }}</h2>
+  <p class="cta__text" [appText]="content.firstStep.text"></p>
   <div class="actions -center">
-    <a class="btn -primary" routerLink="/contact">Prendre rendez-vous</a>
+    <a class="btn -primary" routerLink="/contact">{{ cta }}</a>
     <a class="btn -outline" [href]="site.phoneHref">{{ site.phone }}</a>
   </div>
 </section>

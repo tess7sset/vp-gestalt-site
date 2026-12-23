@@ -1,6 +1,6 @@
-<app-page-head eyebrow="FAQ" heading="Vos questions" narrow />
+<app-page-head [eyebrow]="content.head.eyebrow" [heading]="content.head.heading" narrow />
 
-@for (section of sections; track section.title) {
+@for (section of content.sections; track section.title) {
   <section class="section -sm container -narrow">
     <h2 class="faq__part">{{ section.title }}</h2>
     @for (item of section.items; track item.question) {
@@ -8,12 +8,12 @@
         <summary>
           <h3>{{ item.question }}</h3>
         </summary>
-        <p>{{ item.answer }}</p>
+        <p [appText]="item.answer"></p>
       </details>
     }
   </section>
 }
 
 <section class="section container -narrow faq__cta">
-  <a class="btn -primary" routerLink="/contact">Prendre rendez-vous</a>
+  <a class="btn -primary" routerLink="/contact">{{ cta }}</a>
 </section>

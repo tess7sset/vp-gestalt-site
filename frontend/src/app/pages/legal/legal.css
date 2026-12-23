@@ -22,8 +22,6 @@
 }
 .legal__list strong { color: var(--color-text); }
 
-.mono-inline { font-family: var(--font-mono); }
-
 .legal__back {
   margin-top: 40px;
 }

@@ -1,69 +1,44 @@
 <!-- En-tête -->
-<app-page-head eyebrow="En pratique" heading="Le déroulement d'une séance" />
+<app-page-head [eyebrow]="content.head.eyebrow" [heading]="content.head.heading" />
 
-<!-- Déroulement : cadre photo + texte, comme sur la page Gestalt -->
-<app-photo-intro src="gestalt_seance_2.jpg" alt="Séance de Gestalt-thérapie">
-  <h2>Un premier rendez-vous pour faire connaissance</h2>
-  <p>
-    La première séance est un temps de rencontre. Vous m'expliquez ce qui vous amène, vos attentes,
-    et je vous présente ma façon de travailler. C’est aussi l’occasion de voir si le contact s’établit : 
-    la qualité de la relation thérapeutique est essentielle en Gestalt. Vous n’avez aucun engagement à 
-    poursuivre et restez libre à chaque étape.   
-  </p>
-  <h2>Le déroulement des séances</h2>
-  <p>
-    Il n'y a pas de séance «&nbsp;type&nbsp;»&nbsp;: nous partons de ce qui est présent pour vous ce
-    jour-là. À travers l'échange, l'attention portée à vos ressentis et, parfois, de petites
-    expérimentations, nous explorons ensemble ce qui se joue, à votre rythme et dans le respect de
-    vos limites.
-  </p>
+<!-- Déroulement -->
+<app-photo-intro [src]="content.intro.photo.src" [alt]="content.intro.photo.alt">
+  @for (section of content.intro.sections; track section.title) {
+    <h2>{{ section.title }}</h2>
+    <p [appText]="section.text"></p>
+  }
 </app-photo-intro>
 
 <!-- Repères pratiques -->
 <section class="section -sm container -wide">
   <div class="grid -cols-3 facts">
-    <div class="card">
-      <div class="mono facts__label">Durée</div>
-      <p><strong class="facts__big">{{ site.session.duration }}</strong><br />la séance</p>
-    </div>
-    <div class="card">
-      <div class="mono facts__label">Fréquence</div>
-      <p>Le rythme idéal est d'<strong>1 séance par semaine</strong> ou tous les <strong>15 jours</strong>, à ajuster selon vos besoins.</p>
-    </div>
-    <div class="card">
-      <div class="mono facts__label">Accompagnement</div>
-      <p>Variable&nbsp;: de quelques séances à un cheminement plus long, selon le travail nécessaire.</p>
-    </div>
+    @for (fact of content.facts; track fact.label) {
+      <div class="card">
+        <div class="mono facts__label">{{ fact.label }}</div>
+        <p>
+          @if (fact.highlight) {
+            <strong class="facts__big">{{ fact.highlight }}</strong><br />
+          }
+          <span [appText]="fact.text"></span>
+        </p>
+      </div>
+    }
   </div>
 </section>
 
 <!-- Cabinet / distance -->
 <section class="section container -wide">
-  <h2 class="places__title">Au cabinet ou à distance</h2>
+  <h2 class="places__title">{{ content.places.title }}</h2>
   <div class="grid -cols-2 places">
-    <div class="places__item">
-      <div class="places__heading">
-        <img class="places__icon" src="icon-cabinet.svg" alt="" aria-hidden="true" />
-        <h3 class="places__title-teal">Au cabinet</h3>
+    @for (place of content.places.items; track place.title) {
+      <div class="places__item">
+        <div class="places__heading">
+          <img class="places__icon" [src]="place.icon" alt="" aria-hidden="true" />
+          <h3 class="places__title-teal">{{ place.title }}</h3>
+        </div>
+        <p [appText]="place.text"></p>
       </div>
-      <p>
-        {{ site.address.street }}, {{ site.address.postalCity }} ({{ site.address.area }}).
-        Dans un espace calme et confidentiel. <br>
-        <app-access-info />
-      </p>
-    </div>
-    <div class="places__item">
-      <div class="places__heading">
-        <img class="places__icon" src="icon-video.svg" alt="" aria-hidden="true" />
-        <h3 class="places__title-teal">En téléconsultation</h3>
-      </div>
-      <p>
-        La séance se déroule par visioconférence, avec le même cadre d'écoute et de confidentialité
-        qu'au cabinet. Une solution adaptée si vous êtes éloigné·e, en déplacement, ou que vous
-        préférez le confort de chez vous. Il vous suffit d'un endroit tranquille et d'une connexion
-        internet.
-      </p>
-    </div>
+    }
   </div>
 </section>
 
@@ -72,37 +47,30 @@
   <div class="confid">
     <span class="confid__label">
       <app-info-icon />
-      Confidentialité
+      {{ content.confidentiality.title }}
     </span>
-    <span>Tout ce qui se dit en séance reste strictement confidentiel.</span>
+    <span [appText]="content.confidentiality.text"></span>
   </div>
 </section>
 
 <!-- Tarifs -->
 <section class="section container -narrow">
-  <h2 class="tarifs__title">Tarifs</h2>
+  <h2 class="tarifs__title">{{ content.prices.title }}</h2>
   <div class="tarifs__card">
     <div>
-      <div class="tarifs__name">Séance individuelle · {{ site.session.duration }}</div>
-      <div class="tarifs__sub">Au cabinet ou en téléconsultation</div>
+      <div class="tarifs__name">{{ content.prices.name }}</div>
+      <div class="tarifs__sub">{{ content.prices.detail }}</div>
     </div>
-    <div class="tarifs__price">{{ site.session.price }}</div>
+    <div class="tarifs__price">{{ content.prices.price }}</div>
   </div>
-  <p class="tarifs__note">
-    Règlement par virement ou en espèces. Certaines mutuelles proposent un remboursement partiel, n'hésitez pas
-    à vous renseigner auprès de la vôtre.
-  </p>
+  <p class="tarifs__note" [appText]="content.prices.note"></p>
 </section>
 
 <!-- Rendez-vous & annulation -->
 <section class="section -sm container -narrow prose">
-  <h2>Rendez-vous &amp; annulation</h2>
-  <p>
-    La prise de rendez-vous se fait par téléphone au
-    <a [href]="site.phoneHref"><strong>{{ site.phone }}</strong></a> ou via le formulaire de contact.
-    En cas d'empêchement, merci de me prévenir au moins 48&nbsp;h à l'avance.
-  </p>
+  <h2>{{ content.booking.title }}</h2>
+  <p [appText]="content.booking.text"></p>
   <div class="seances__cta">
-    <a class="btn -primary" routerLink="/contact">Prendre rendez-vous</a>
+    <a class="btn -primary" routerLink="/contact">{{ cta }}</a>
   </div>
 </section>

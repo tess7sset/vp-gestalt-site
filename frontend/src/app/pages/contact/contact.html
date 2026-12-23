@@ -1,69 +1,43 @@
 <!-- En-tête -->
-<app-page-head eyebrow="Contact" heading="Prendre rendez-vous">
-  <p class="lede contact__intro">
-    Vous souhaitez prendre rendez-vous pour un accompagnement en Gestalt à Lyon, au cabinet ou en
-    téléconsultation, ou simplement poser une question avant de vous lancer&nbsp;? N'hésitez pas à me
-    contacter. Je vous réponds dès que possible.
-  </p>
+<app-page-head [eyebrow]="content.head.eyebrow" [heading]="content.head.heading">
+  <p class="lede contact__intro" [appText]="content.head.text"></p>
 </app-page-head>
 
 <section class="section -sm container -wide contact">
   <!-- Coordonnées -->
   <div class="contact__aside">
     <div class="card -teal coords">
-      <h2>Mes coordonnées</h2>
+      <h2>{{ content.coords.title }}</h2>
       <div class="coords__list">
-        <div>
-          <div class="coords__label">Cabinet</div>
-          <div class="coords__value">
-            {{ site.address.street }}, {{ site.address.postalCity }}<br />{{ site.address.area }}
-          </div>
-        </div>
-        <div>
-          <div class="coords__label">Téléphone</div>
-          <div class="coords__value">
-            <a class="coords__link" [href]="site.phoneHref">{{ site.phone }}</a>
-          </div>
-        </div>
-        <div>
-          <div class="coords__label">E-mail</div>
-          <div class="coords__value">
-            @if (site.email) {
-              <a class="coords__link" [href]="'mailto:' + site.email">{{ site.email }}</a>
+        @for (item of content.coords.items; track item.label) {
+          <div>
+            <div class="coords__label">{{ item.label }}</div>
+            @if (item.href) {
+              <div class="coords__value">
+                <a class="coords__link" [href]="item.href">{{ item.text }}</a>
+              </div>
             } @else {
-              {{ site.emailPlaceholder }}
+              <div class="coords__value" [appText]="item.text"></div>
             }
           </div>
-        </div>
-        <div>
-          <div class="coords__label">Téléconsultation</div>
-          <div class="coords__value">Possible sur rendez-vous</div>
-        </div>
-        <div>
-          <div class="coords__label">Horaires</div>
-          <div class="coords__value">{{ site.legal.hoursPlaceholder }}</div>
-        </div>
+        }
       </div>
-      <p class="coords__note">
-        Je suis souvent en consultation&nbsp;: laissez-moi un message ou un SMS, je vous rappelle.
-      </p>
+      <p class="coords__note" [appText]="content.coords.note"></p>
       <app-social-links class="coords__social" />
     </div>
 
     <!-- Accès / carte -->
     <div class="access">
-      <div class="mono access__label">Accès</div>
+      <div class="mono access__label">{{ content.access.title }}</div>
       <iframe
         class="access__map"
         [src]="mapUrl"
-        title="Localisation du cabinet : {{ site.address.street }}, {{ site.address.postalCity }}"
+        [title]="content.access.mapTitle"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
         allowfullscreen
       ></iframe>
-      <p class="access__note">
-        <app-access-info />
-      </p>
+      <p class="access__note" [appText]="content.access.text"></p>
     </div>
   </div>
 

@@ -1,59 +1,28 @@
 <section class="section container -wide about">
   <!-- Colonne portrait (sticky) -->
   <aside class="about__aside">
-    <img class="portrait -arche" src="portrait.jpg" alt="Valérie Petoton" />
-    <div class="about__caption mono">Écoute · Présence · Transformation</div>
+    <img class="portrait -arche" [src]="content.photo.src" [alt]="content.photo.alt" />
+    <div class="about__caption mono">{{ content.photo.caption }}</div>
   </aside>
 
   <!-- Colonne texte -->
   <div class="about__body">
-    <span class="eyebrow">Qui suis-je</span>
-    <h1 class="about__title">Bonjour, je suis Valérie Petoton.</h1>
-    <p class="lede about__lede">
-      Gestalt-praticienne, je reçois à Lyon 9 (quartier Valmy) et en téléconsultation.
-    </p>
+    <span class="eyebrow">{{ content.head.eyebrow }}</span>
+    <h1 class="about__title">{{ content.head.heading }}</h1>
+    <p class="lede about__lede" [appText]="content.head.text"></p>
 
-    <h2>Mon chemin jusqu'ici</h2>
-    <p>
-      Curieuse de nature, j'ai construit un parcours professionnel riche et varié&nbsp;: de la
-      communication au management d'équipe, de la relation client à l'accompagnement de structures
-      et de personnes. Ces expériences m'ont mise au contact d'univers et de personnalités très
-      différents, et m'ont appris, année après année, à écouter, à m'adapter et à accueillir chacun·e
-      là où il en est.
-    </p>
-    <p>
-      Le fil conducteur&nbsp;: l'intérêt pour la psychologie, l'envie de
-      comprendre ce qui anime les personnes et leur façon d'être au monde et, depuis toujours, ce
-      désir profond d'aider les autres.
-    </p>
-    <p>
-      À un moment de ma vie, j'ai choisi de donner à mon orientation professionnelle un sens qui me
-      tient vraiment à cœur&nbsp;: mettre cette expérience de vie et cette sensibilité au service de
-      l'accompagnement. La Gestalt s'est alors imposée comme une évidence.
-    </p>
-
-    <h2>Une formation qui commence par soi</h2>
-    <p>
-      Je me suis formée à la Gestalt-thérapie intégrative au sein de l'<app-school-link />.
-      C'est une formation exigeante, qui a la particularité de commencer par un long travail sur
-      soi&nbsp;: avant d'accompagner les autres, on apprend à se connaître, à traverser ses propres
-      zones sensibles, à développer sa présence. Ce cheminement personnel est le socle sur lequel
-      reposent ensuite les compétences que je mets au service des personnes que j'accompagne.
-    </p>
-
-    <div class="about__todo">{{ site.legal.certificationPlaceholder }}</div>
-
-    <h2>Ce qui me caractérise</h2>
-    <p>
-      La curiosité, une grande ouverture d'esprit et la capacité d'accueillir chaque personne telle qu'elle est,
-      sans jugement. De mon parcours, je garde aussi l'adaptabilité et le goût profond de la
-      relation. Je ne détiens pas de réponses toutes faites&nbsp;: mon rôle est de cheminer à vos
-      côtés, avec écoute et bienveillance, pour que vous retrouviez vos propres ressources et votre
-      liberté d'avancer.
-    </p>
+    @for (section of content.sections; track section.title) {
+      <h2>{{ section.title }}</h2>
+      @for (paragraph of section.paragraphs; track $index) {
+        <p [appText]="paragraph"></p>
+      }
+      @if (section.note) {
+        <div class="about__note" [appText]="section.note"></div>
+      }
+    }
 
     <div class="about__cta">
-      <a class="btn -primary" routerLink="/contact">Prendre rendez-vous</a>
+      <a class="btn -primary" routerLink="/contact">{{ cta }}</a>
     </div>
   </div>
 </section>

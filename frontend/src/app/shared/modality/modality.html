@@ -1,3 +1,7 @@
 <img class="modality__icon" [src]="icon()" alt="" aria-hidden="true" />
 <div class="modality__label">{{ label() }}</div>
-<p><ng-content /></p>
+@if (href()) {
+  <p><a [href]="href()">{{ text() }}</a></p>
+} @else {
+  <p [appText]="text()"></p>
+}

@@ -1,39 +1,22 @@
 <section class="section container -legal legal">
-  <span class="eyebrow">Informations légales</span>
-  <h1 class="legal__title">Mentions légales &amp; confidentialité</h1>
+  <span class="eyebrow">{{ content.head.eyebrow }}</span>
+  <h1 class="legal__title">{{ content.head.heading }}</h1>
 
-  <h2 class="legal__h2">Mentions légales</h2>
+  <h2 class="legal__h2">{{ content.mentions.title }}</h2>
   <ul class="legal__list">
-    <li><strong>Éditrice du site&nbsp;:</strong> {{ site.name }}, {{ site.role }} (micro-entreprise)</li>
-    <li><strong>Adresse&nbsp;:</strong> {{ site.address.street }}, {{ site.address.postalCity }}</li>
-    <li>
-      <strong>Contact&nbsp;:</strong> {{ site.phone }} ·
-      <span class="mono-inline">{{ site.email || site.emailPlaceholder }}</span>
-    </li>
-    <li><strong>SIRET&nbsp;:</strong> <span class="mono-inline">{{ site.legal.siretPlaceholder }}</span></li>
-    <li><strong>Directrice de la publication&nbsp;:</strong> {{ site.name }}</li>
-    <li><strong>Hébergeur&nbsp;:</strong> {{ site.legal.host }}</li>
+    @for (item of content.mentions.items; track item.label) {
+      <li><strong>{{ item.label }}</strong>&ngsp;<span [appText]="item.text"></span></li>
+    }
   </ul>
 
-  <h2 id="confidentialite" class="legal__h2">Politique de confidentialité (RGPD)</h2>
+  <h2 id="confidentialite" class="legal__h2">{{ content.privacy.title }}</h2>
   <ul class="dash-list">
-    <li>
-      Les données recueillies via le formulaire de contact (nom, e-mail, téléphone, message) servent
-      uniquement à répondre à votre demande.
-    </li>
-    <li>Elles ne sont ni cédées ni vendues à des tiers.</li>
-    <li>
-      Elles sont conservées <span class="mono-inline">{{ site.legal.retentionPlaceholder }}</span>
-      puis supprimées.
-    </li>
-    <li>
-      Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de
-      vos données en écrivant à
-      <span class="mono-inline">{{ site.email || site.emailPlaceholder }}</span>.
-    </li>
+    @for (item of content.privacy.items; track $index) {
+      <li [appText]="item"></li>
+    }
   </ul>
 
   <div class="legal__back">
-    <a class="btn -ghost" routerLink="/">← Retour à l'accueil</a>
+    <a class="btn -ghost" routerLink="/">{{ content.back }}</a>
   </div>
 </section>

@@ -17,3 +17,5 @@ p {
   line-height: 1.5;
   color: var(--color-on-dark);
 }
+a { color: var(--color-cream); }
+a:hover { color: #fff; }

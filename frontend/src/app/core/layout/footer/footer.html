@@ -11,22 +11,16 @@
         <img
           class="footer__flag"
           src="pride-flag.png"
-          alt="Cabinet safe et inclusif pour les personnes LGBTQIA+"
+          [alt]="content.flagAlt"
         />
       </div>
-      <p class="footer__coords">
-        {{ site.address.street }}, {{ site.address.postalCity }} ({{ site.address.area }})<br />
-        {{ site.phone }} ·
-        <span>{{ site.email || site.emailPlaceholder }}</span><br />
-        Consultations au cabinet et en téléconsultation<br />
-        Formée à l'<app-school-link />
-      </p>
+      <p class="footer__coords" [appText]="content.coords"></p>
       <app-social-links class="footer__social" />
     </div>
 
     <!-- Navigation -->
     <nav aria-label="Navigation de pied de page">
-      <div class="footer__label">Navigation</div>
+      <div class="footer__label">{{ content.navTitle }}</div>
       <ul class="footer__links">
         @for (link of links; track link.path) {
           <li><a [routerLink]="link.path">{{ link.label }}</a></li>
@@ -36,19 +30,16 @@
 
     <!-- Informations -->
     <div>
-      <div class="footer__label">Informations</div>
+      <div class="footer__label">{{ content.infosTitle }}</div>
       <ul class="footer__links">
-        <li><a routerLink="/mentions-legales">Mentions légales</a></li>
-        <li><a routerLink="/mentions-legales" fragment="confidentialite">Politique de confidentialité</a></li>
-        <li><a routerLink="/contact">Prendre rendez-vous</a></li>
+        @for (link of content.infos; track link.label) {
+          <li><a [routerLink]="link.path" [fragment]="link.fragment">{{ link.label }}</a></li>
+        }
       </ul>
     </div>
   </div>
 
   <div class="container -wide">
-    <p class="footer__note">
-      La Gestalt-thérapie est un accompagnement relationnel ; elle ne se substitue pas à un suivi
-      médical ou psychiatrique.
-    </p>
+    <p class="footer__note" [appText]="content.note"></p>
   </div>
 </footer>

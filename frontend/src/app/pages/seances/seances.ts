@@ -1,18 +1,20 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { AccessInfo } from '../../shared/access-info/access-info';
+import { COMMON_CONTENT } from '../../core/common-content';
 import { InfoIcon } from '../../shared/info-icon/info-icon';
 import { PageHead } from '../../shared/page-head/page-head';
 import { PhotoIntro } from '../../shared/photo-intro/photo-intro';
-import { SITE_INFO } from '../../core/site-info';
+import { RichText } from '../../shared/rich-text/rich-text';
+import { SEANCES_CONTENT } from './seances-content';
 
 @Component({
   selector: 'app-seances',
-  imports: [AccessInfo, InfoIcon, PageHead, PhotoIntro, RouterLink],
+  imports: [InfoIcon, PageHead, PhotoIntro, RichText, RouterLink],
   templateUrl: './seances.html',
   styleUrl: './seances.css',
 })
 export class Seances {
-  protected readonly site = SITE_INFO;
+  protected readonly content = SEANCES_CONTENT;
+  protected readonly cta = COMMON_CONTENT.cta;
 }

@@ -54,7 +54,7 @@
 }
 .about__body strong { color: var(--color-text); }
 
-.about__todo {
+.about__note {
   margin-top: 28px;
   background: var(--color-sage);
   border-radius: 16px;

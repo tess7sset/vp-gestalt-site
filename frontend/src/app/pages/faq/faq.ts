@@ -1,15 +1,18 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { COMMON_CONTENT } from '../../core/common-content';
 import { PageHead } from '../../shared/page-head/page-head';
-import { FAQ_SECTIONS } from './faq-content';
+import { RichText } from '../../shared/rich-text/rich-text';
+import { FAQ_CONTENT } from './faq-content';
 
 @Component({
   selector: 'app-faq',
-  imports: [PageHead, RouterLink],
+  imports: [PageHead, RichText, RouterLink],
   templateUrl: './faq.html',
   styleUrl: './faq.css',
 })
 export class Faq {
-  protected readonly sections = FAQ_SECTIONS;
+  protected readonly content = FAQ_CONTENT;
+  protected readonly cta = COMMON_CONTENT.cta;
 }

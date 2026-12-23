@@ -1,14 +1,15 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { SITE_INFO } from '../../core/site-info';
+import { RichText } from '../../shared/rich-text/rich-text';
+import { LEGAL_CONTENT } from './legal-content';
 
 @Component({
   selector: 'app-legal',
-  imports: [RouterLink],
+  imports: [RichText, RouterLink],
   templateUrl: './legal.html',
   styleUrl: './legal.css',
 })
 export class Legal {
-  protected readonly site = SITE_INFO;
+  protected readonly content = LEGAL_CONTENT;
 }
