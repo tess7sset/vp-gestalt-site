@@ -54,7 +54,7 @@ const SUJET_PREFIXE = 'Site — demande de contact';
 const NOM_CABINET = 'Valérie Petoton';
 
 // Téléphone indiqué dans la confirmation pour les demandes urgentes.
-const TEL_CABINET = '06 64 79 33 54';
+const TEL_CABINET = '06 98 22 36 70';
 
 /* =========================================================================
  *  Le reste ne nécessite pas de modification.

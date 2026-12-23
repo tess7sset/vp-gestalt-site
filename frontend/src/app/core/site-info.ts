@@ -1,6 +1,6 @@
 /**
  * Informations du cabinet, centralisées ici (source unique de vérité).
- * Les champs entre crochets restent à compléter par Valérie.
+ * Le SIRET sera à renseigner dès sa réception.
  */
 export const SITE_INFO = {
   name: 'Valérie Petoton',
@@ -29,7 +29,7 @@ export const SITE_INFO = {
 
   /** Champs administratifs à compléter pour les mentions légales. */
   legal: {
-    siretPlaceholder: '[votre numéro SIRET]',
+    siretPlaceholder: 'en cours d’attribution',
     hoursPlaceholder: 'lun. – ven. 9h – 19h',
     retentionPlaceholder: '2 ans',
     certificationPlaceholder:
