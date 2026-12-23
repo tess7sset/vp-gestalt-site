@@ -114,7 +114,7 @@
 .header__burger.is-open span:nth-child(2) { opacity: 0; }
 .header__burger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 860px) {
+@media (max-width: 1080px) {
   .header__burger { display: flex; }
 
   .header__nav {

@@ -1,0 +1,53 @@
+.faq__part {
+  margin-bottom: 18px;
+  font-size: 27px;
+}
+
+.faq__item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.faq__item + .faq__item { margin-top: 12px; }
+
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 24px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  list-style: none;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after {
+  content: '';
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  margin-top: -5px;
+  border: solid var(--color-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.faq__item[open] summary::after {
+  margin-top: 5px;
+  transform: rotate(225deg);
+}
+.faq__item h3 {
+  font-size: 18px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.faq__item summary:hover h3 { color: var(--color-primary); }
+
+.faq__item p {
+  padding: 0 24px 22px;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--color-text-body);
+}
+
+.faq__cta { text-align: center; }

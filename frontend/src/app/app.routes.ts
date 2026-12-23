@@ -47,6 +47,15 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'faq',
+    loadComponent: () => import('./pages/faq/faq').then((m) => m.Faq),
+    title: `Vos questions sur la thérapie et la Gestalt · ${BRAND}`,
+    data: {
+      description:
+        'Une thérapie, c’est quoi ? Comment se passe une première séance de Gestalt ? Des réponses simples à vos questions.',
+    },
+  },
+  {
     path: 'contact',
     loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
     title: `Contact · ${BRAND}`,

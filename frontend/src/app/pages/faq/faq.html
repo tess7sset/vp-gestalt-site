@@ -1,0 +1,22 @@
+<section class="section -sm container -narrow page-head">
+  <span class="eyebrow">FAQ</span>
+  <h1 class="page-head__title">Vos questions</h1>
+</section>
+
+@for (section of sections; track section.title) {
+  <section class="section -sm container -narrow">
+    <h2 class="faq__part">{{ section.title }}</h2>
+    @for (item of section.items; track item.question) {
+      <details class="faq__item">
+        <summary>
+          <h3>{{ item.question }}</h3>
+        </summary>
+        <p>{{ item.answer }}</p>
+      </details>
+    }
+  </section>
+}
+
+<section class="section container -narrow faq__cta">
+  <a class="btn -primary" routerLink="/contact">Prendre rendez-vous</a>
+</section>

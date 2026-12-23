@@ -12,5 +12,6 @@ export const NAV_LINKS: readonly NavLink[] = [
   { label: 'La Gestalt', path: '/la-gestalt' },
   { label: 'Qui suis-je', path: '/qui-suis-je' },
   { label: 'Séances & tarifs', path: '/seances-tarifs' },
+  { label: 'FAQ', path: '/faq' },
   { label: 'Contact', path: '/contact' },
 ];

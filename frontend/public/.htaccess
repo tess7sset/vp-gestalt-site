@@ -20,8 +20,8 @@ RewriteRule ^(.*)$ https://gestalt-lyon.com/$1 [R=301,L]
 
 # 4. Adresses sans "/" final (comme dans le sitemap et la canonical)
 #    /la-gestalt/ -> /la-gestalt
-RewriteRule ^(la-gestalt|qui-suis-je|seances-tarifs|contact|mentions-legales)/$ https://gestalt-lyon.com/$1 [R=301,L]
+RewriteRule ^(la-gestalt|qui-suis-je|seances-tarifs|faq|contact|mentions-legales)/$ https://gestalt-lyon.com/$1 [R=301,L]
 #    /la-gestalt -> sert /la-gestalt/index.html (pages pré-générées).
 #    Liste explicite : le test de fichier (-f) n'est pas fiable chez IONOS.
 #    À compléter si une page est ajoutée dans app.routes.ts.
-RewriteRule ^(la-gestalt|qui-suis-je|seances-tarifs|contact|mentions-legales)$ /$1/index.html [L]
+RewriteRule ^(la-gestalt|qui-suis-je|seances-tarifs|faq|contact|mentions-legales)$ /$1/index.html [L]

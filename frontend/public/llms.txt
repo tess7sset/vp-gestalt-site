@@ -18,6 +18,7 @@ au cabinet ou par visioconférence. Formation : IFAS – École Humaniste de Ges
 - [Qui suis-je](https://gestalt-lyon.com/qui-suis-je) : parcours et formation de Valérie Petoton.
 - [Séances & tarifs](https://gestalt-lyon.com/seances-tarifs) : déroulement d'une séance, durée,
   fréquence, tarifs, modalités au cabinet ou en téléconsultation.
+- [FAQ](https://gestalt-lyon.com/faq) : questions fréquentes sur la thérapie, la Gestalt et les séances.
 - [Contact](https://gestalt-lyon.com/contact) : formulaire de contact et coordonnées.
 - [Mentions légales](https://gestalt-lyon.com/mentions-legales) : mentions légales et politique de
   confidentialité.
