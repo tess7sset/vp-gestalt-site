@@ -12,6 +12,9 @@
   background-position: center 65%;
   opacity: 0.25;
 }
+@media (max-width: 860px) {
+  .hero::before { background-position-x: 94%; }
+}
 .hero__inner {
   position: relative;
   padding-block: 104px 96px;
