@@ -45,6 +45,7 @@ export const STRUCTURED_DATA = {
       worksFor: { '@id': `${SITE_URL}/#cabinet` },
       alumniOf: SITE_INFO.school,
       url: `${SITE_URL}/qui-suis-je`,
+      sameAs: Object.values(SITE_INFO.social),
     },
   ],
 } as const;

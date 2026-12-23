@@ -44,6 +44,11 @@
   color: #bcdad8;
 }
 
+.coords__social {
+  display: block;
+  margin: 14px 0 -11px -11px;
+}
+
 /* ---------- Accès ---------- */
 .access { margin-top: 20px; }
 .access__label {

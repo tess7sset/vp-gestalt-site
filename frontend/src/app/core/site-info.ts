@@ -25,6 +25,13 @@ export const SITE_INFO = {
     frequency: 'en moyenne une séance tous les 15 jours',
   },
 
+  /** Réseaux sociaux : icônes (SocialLinks) et données structurées (sameAs). */
+  social: {
+    instagram: 'https://www.instagram.com/psygestaltlyon/',
+    linkedin: 'https://www.linkedin.com/in/valeriepetoton/',
+    facebook: 'https://www.facebook.com/profile.php?id=61595336193539',
+  },
+
   school: 'IFAS – École Humaniste de Gestalt',
 
   /** Champs administratifs à compléter pour les mentions légales. */

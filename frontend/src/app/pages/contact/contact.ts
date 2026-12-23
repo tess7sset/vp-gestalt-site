@@ -1,11 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
+import { SocialLinks } from '../../shared/social-links/social-links';
 import { SITE_INFO } from '../../core/site-info';
 
 @Component({
   selector: 'app-contact',
-  imports: [],
+  imports: [SocialLinks],
   templateUrl: './contact.html',
   styleUrl: './contact.css',
 })

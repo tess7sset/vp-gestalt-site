@@ -1,0 +1,21 @@
+.social {
+  display: flex;
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+}
+.social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--color-cream);
+  transition: background-color 0.2s ease;
+}
+.social a:hover { background: rgba(250, 246, 239, 0.14); }
+.social a:focus-visible { outline-color: var(--color-cream); outline-offset: -2px; border-radius: 50%; }
+.social svg {
+  width: 22px;
+  height: 22px;
+}
