@@ -18,7 +18,7 @@ export const STRUCTURED_DATA = {
     {
       '@type': 'ProfessionalService',
       '@id': `${SITE_URL}/#cabinet`,
-      name: `${SITE_INFO.name} — ${SITE_INFO.role}`,
+      name: `${SITE_INFO.name}, ${SITE_INFO.role}`,
       description:
         "Cabinet de Gestalt-thérapie à Lyon 9 (quartier Valmy), au cabinet ou en téléconsultation.",
       url: SITE_URL,
@@ -44,7 +44,7 @@ export const STRUCTURED_DATA = {
       telephone: SITE_INFO.phone,
       worksFor: { '@id': `${SITE_URL}/#cabinet` },
       alumniOf: SITE_INFO.school,
-      url: `${SITE_URL}/qui-suis-je`,
+      url: `${SITE_URL}/`,
       sameAs: Object.values(SITE_INFO.social),
     },
   ],

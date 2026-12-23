@@ -22,10 +22,10 @@ export const routes: Routes = [
   {
     path: 'la-gestalt',
     loadComponent: () => import('./pages/gestalt/gestalt').then((m) => m.Gestalt),
-    title: `La Gestalt-thérapie · ${BRAND}`,
+    title: `La Gestalt-thérapie, une approche humaniste · ${BRAND}`,
     data: {
       description:
-        "Qu'est-ce que la Gestalt-thérapie ? Une approche humaniste de l'accompagnement centrée sur l'ici et maintenant, la conscience et la relation.",
+        'Qu’est-ce que la Gestalt ? Une approche humaniste qui accueille la personne dans sa globalité et part de ce qu’elle vit aujourd’hui.',
     },
   },
   {
@@ -34,7 +34,7 @@ export const routes: Routes = [
     title: `Qui suis-je · ${BRAND}`,
     data: {
       description:
-        "Valérie Petoton, Gestalt-praticienne formée à l'IFAS – École Humaniste de Gestalt. Son parcours, sa formation et sa façon d'accompagner.",
+        'Mon parcours, ma formation à l’École Humaniste de Gestalt et ma façon d’accompagner, avec écoute, présence et bienveillance.',
     },
   },
   {
@@ -61,7 +61,7 @@ export const routes: Routes = [
     title: `Contact · ${BRAND}`,
     data: {
       description:
-        'Prendre rendez-vous avec Valérie Petoton, Gestalt-praticienne à Lyon 9, au cabinet ou en téléconsultation. Coordonnées et formulaire de contact.',
+        'Une question ou l’envie d’un premier échange ? Contactez-moi par téléphone, par e-mail ou avec le formulaire.',
     },
   },
   {

@@ -45,7 +45,7 @@ export class App {
       // <title> sur ce même événement, l'ordre entre les deux abonnements n'est pas garanti.
       const title = route.snapshot.routeConfig?.title as string | undefined;
       if (description && title) {
-        this.seo.updatePage(event.urlAfterRedirects, title, description);
+        this.seo.updatePage(event.urlAfterRedirects.split(/[?#]/)[0], title, description);
       }
     });
   }

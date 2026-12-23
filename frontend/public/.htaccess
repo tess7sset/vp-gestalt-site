@@ -25,3 +25,9 @@ RewriteRule ^(la-gestalt|qui-suis-je|seances-tarifs|faq|contact|mentions-legales
 #    Liste explicite : le test de fichier (-f) n'est pas fiable chez IONOS.
 #    À compléter si une page est ajoutée dans app.routes.ts.
 RewriteRule ^(la-gestalt|qui-suis-je|seances-tarifs|faq|contact|mentions-legales)$ /$1/index.html [L]
+
+# 5. Adresse inconnue -> accueil (le code 404 est conservé pour Google)
+ErrorDocument 404 /index.html
+
+# 6. Accents corrects dans robots.txt et llms.txt
+AddCharset UTF-8 .txt
