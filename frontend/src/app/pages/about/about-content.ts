@@ -11,7 +11,7 @@ export const ABOUT_CONTENT = defineContent({
   head: {
     eyebrow: 'Qui suis-je',
     heading: `Bonjour, je suis ${SITE_INFO.name}.`,
-    text: 'Gestalt-praticienne, je vous accompagne en téléconsultation.',
+    text: 'Gestalt-praticienne basée à Lyon, je vous accompagne en visio, où que vous soyez.',
   },
 
   sections: [

@@ -5,7 +5,7 @@ const { phone, phoneHref, session } = SITE_INFO;
 
 export const HOME_CONTENT = defineContent({
   hero: {
-    eyebrow: 'Gestalt-thérapie · Téléconsultation',
+    eyebrow: 'Gestalt-thérapie à Lyon · Téléconsultation',
     heading: "Retrouver du mouvement là où l'on se sent bloqué·e",
     text: "Un accompagnement en Gestalt à l'écoute de ce que vous vivez, ici et maintenant, à votre rythme et sans jugement.",
   },

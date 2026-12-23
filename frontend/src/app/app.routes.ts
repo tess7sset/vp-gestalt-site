@@ -13,10 +13,10 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
-    title: `${BRAND} · Téléconsultation`,
+    title: `${BRAND} basée à Lyon, séances en visio`,
     data: {
       description:
-        "Valérie Petoton, Gestalt-praticienne en téléconsultation. Un accompagnement à l'écoute de ce que vous vivez, ici et maintenant.",
+        'Un accompagnement en Gestalt-thérapie, en visio, à l’écoute de ce que vous vivez ici et maintenant, à votre rythme et sans jugement.',
     },
   },
   {
@@ -31,7 +31,7 @@ export const routes: Routes = [
   {
     path: 'qui-suis-je',
     loadComponent: () => import('./pages/about/about').then((m) => m.About),
-    title: `Qui suis-je · ${BRAND}`,
+    title: `${BRAND} basée à Lyon`,
     data: {
       description:
         'Mon parcours, ma formation à l’École Humaniste de Gestalt et ma façon d’accompagner, avec écoute, présence et bienveillance.',
@@ -40,10 +40,10 @@ export const routes: Routes = [
   {
     path: 'seances-tarifs',
     loadComponent: () => import('./pages/seances/seances').then((m) => m.Seances),
-    title: `Séances & tarifs · ${BRAND}`,
+    title: `Séances de Gestalt en visio, déroulement et tarifs · ${BRAND}`,
     data: {
       description:
-        'Déroulement, durée et tarifs des séances de Gestalt-thérapie avec Valérie Petoton, en téléconsultation (visioconférence).',
+        'Séance individuelle de 45 minutes en visio, 70 €. Déroulement, rythme, confidentialité et modalités de rendez-vous.',
     },
   },
   {
@@ -58,7 +58,7 @@ export const routes: Routes = [
   {
     path: 'contact',
     loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
-    title: `Contact · ${BRAND}`,
+    title: `Prendre rendez-vous en visio · ${BRAND}`,
     data: {
       description:
         'Une question ou l’envie d’un premier échange ? Contactez-moi par téléphone, par e-mail ou avec le formulaire.',
