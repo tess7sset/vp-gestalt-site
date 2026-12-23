@@ -239,12 +239,6 @@ a:hover { color: var(--color-primary-hover); }
 .section:nth-of-type(7), .band:not(.hero):nth-of-type(7) { animation-delay: 0.48s; }
 .section:nth-of-type(8), .band:not(.hero):nth-of-type(8) { animation-delay: 0.56s; }
 
-/* En-tête de page (eyebrow + grand titre) */
-.page-head__title {
-  margin-top: 18px;
-  font-size: clamp(2.4rem, 5vw, 3.25rem);
-}
-
 /* Zone de texte courant */
 .prose h2 {
   font-size: 27px;

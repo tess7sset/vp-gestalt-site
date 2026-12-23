@@ -1,31 +1,3 @@
-/* ---------- Déroulement : cadre photo à gauche, texte à droite ---------- */
-.seances-intro {
-  display: grid;
-  grid-template-columns: 250px 1fr;
-  gap: 32px;
-  align-items: stretch;
-}
-.seances-intro__frame {
-  border-radius: 130px;
-  overflow: hidden;
-}
-.seances-intro__frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-@media (max-width: 700px) {
-  .seances-intro {
-    grid-template-columns: 1fr;
-  }
-  .seances-intro__frame {
-    max-width: 320px;
-    aspect-ratio: 3 / 4;
-    margin-inline: auto;
-  }
-}
-
 /* ---------- Repères pratiques ---------- */
 .facts {
   --grid-gap: 24px;
@@ -109,11 +81,6 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-primary);
-}
-.confid__icon {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
 }
 
 /* ---------- Tarifs ---------- */

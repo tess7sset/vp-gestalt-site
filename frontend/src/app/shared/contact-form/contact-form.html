@@ -1,0 +1,91 @@
+<div class="card form-card">
+  @if (sent()) {
+    <div class="thanks">
+      <div class="thanks__check" aria-hidden="true">✓</div>
+      <h2>Merci pour votre message</h2>
+      <p>
+        Je vous réponds dès que possible. Pour une demande urgente, appelez le
+        <a [href]="site.phoneHref"><strong>{{ site.phone }}</strong></a
+        >.
+      </p>
+    </div>
+  } @else {
+    <form (submit)="submit($event)" novalidate>
+      <h2 class="form__title">Formulaire de contact</h2>
+      <p class="form__hint">Les champs marqués d'un * sont requis.</p>
+
+      <div class="form__fields">
+        <label class="field">
+          <span class="field__label">Nom *</span>
+          <input
+            type="text"
+            required
+            placeholder="Votre nom"
+            [value]="name()"
+            (input)="setValue(name, $event)"
+          />
+        </label>
+
+        <label class="field">
+          <span class="field__label">E-mail *</span>
+          <input
+            type="email"
+            required
+            placeholder="vous@exemple.fr"
+            [value]="email()"
+            (input)="setValue(email, $event)"
+          />
+        </label>
+
+        <label class="field">
+          <span class="field__label">Téléphone</span>
+          <input
+            type="tel"
+            placeholder="06 __ __ __ __"
+            [value]="phone()"
+            (input)="setValue(phone, $event)"
+          />
+        </label>
+
+        <label class="field">
+          <span class="field__label">Votre message *</span>
+          <textarea
+            required
+            rows="5"
+            placeholder="Dites-moi en quelques mots ce qui vous amène…"
+            [value]="message()"
+            (input)="setValue(message, $event)"
+          ></textarea>
+        </label>
+
+        <label class="consent">
+          <input type="checkbox" required [checked]="rgpd()" (change)="setRgpd($event)" />
+          <span>J'accepte que mes informations soient utilisées pour être recontacté·e.</span>
+        </label>
+
+        <input
+          class="form__hp"
+          type="text"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          [value]="website()"
+          (input)="setValue(website, $event)"
+        />
+
+        @if (error()) {
+          <p class="form__error" role="alert">{{ error() }}</p>
+        }
+
+        <button type="submit" class="btn -primary form__submit" [disabled]="sending()">
+          {{ sending() ? 'Envoi…' : 'Envoyer' }}
+        </button>
+
+        <p class="form__privacy">
+          En envoyant ce formulaire, vos données sont utilisées uniquement pour répondre à votre
+          demande et ne sont jamais transmises à des tiers.
+        </p>
+      </div>
+    </form>
+  }
+</div>

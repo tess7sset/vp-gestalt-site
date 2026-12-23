@@ -1,31 +1,23 @@
 <!-- En-tête -->
-<section class="section -sm container -wide page-head">
-  <span class="eyebrow">En pratique</span>
-  <h1 class="page-head__title">Le déroulement d'une séance</h1>
-</section>
+<app-page-head eyebrow="En pratique" heading="Le déroulement d'une séance" />
 
 <!-- Déroulement : cadre photo + texte, comme sur la page Gestalt -->
-<section class="section container -wide seances-intro">
-  <div class="seances-intro__frame">
-    <img src="gestalt_seance_2.jpg" alt="Séance de Gestalt-thérapie" />
-  </div>
-  <div class="seances-intro__body prose">
-    <h2>Un premier rendez-vous pour faire connaissance</h2>
-    <p>
-      La première séance est un temps de rencontre. Vous m'expliquez ce qui vous amène, vos attentes,
-      et je vous présente ma façon de travailler. C’est aussi l’occasion de voir si le contact s’établit : 
-      la qualité de la relation thérapeutique est essentielle en Gestalt. Vous n’avez aucun engagement à 
-      poursuivre et restez libre à chaque étape.   
-    </p>
-    <h2>Le déroulement des séances</h2>
-    <p>
-      Il n'y a pas de séance «&nbsp;type&nbsp;»&nbsp;: nous partons de ce qui est présent pour vous ce
-      jour-là. À travers l'échange, l'attention portée à vos ressentis et, parfois, de petites
-      expérimentations, nous explorons ensemble ce qui se joue, à votre rythme et dans le respect de
-      vos limites.
-    </p>
-  </div>
-</section>
+<app-photo-intro src="gestalt_seance_2.jpg" alt="Séance de Gestalt-thérapie">
+  <h2>Un premier rendez-vous pour faire connaissance</h2>
+  <p>
+    La première séance est un temps de rencontre. Vous m'expliquez ce qui vous amène, vos attentes,
+    et je vous présente ma façon de travailler. C’est aussi l’occasion de voir si le contact s’établit : 
+    la qualité de la relation thérapeutique est essentielle en Gestalt. Vous n’avez aucun engagement à 
+    poursuivre et restez libre à chaque étape.   
+  </p>
+  <h2>Le déroulement des séances</h2>
+  <p>
+    Il n'y a pas de séance «&nbsp;type&nbsp;»&nbsp;: nous partons de ce qui est présent pour vous ce
+    jour-là. À travers l'échange, l'attention portée à vos ressentis et, parfois, de petites
+    expérimentations, nous explorons ensemble ce qui se joue, à votre rythme et dans le respect de
+    vos limites.
+  </p>
+</app-photo-intro>
 
 <!-- Repères pratiques -->
 <section class="section -sm container -wide">
@@ -57,9 +49,7 @@
       <p>
         {{ site.address.street }}, {{ site.address.postalCity }} ({{ site.address.area }}).
         Dans un espace calme et confidentiel. <br>
-        Métro D - arrêt Valmy (5 min à pied) <br>
-        Bus31, 45, 90, 102, 105, 119 | C14 <br>
-        Parking à proximité - Place Alfred de Vanderpol
+        <app-access-info />
       </p>
     </div>
     <div class="places__item">
@@ -81,11 +71,7 @@
 <section class="section -sm container -narrow -center">
   <div class="confid">
     <span class="confid__label">
-      <svg class="confid__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5" />
-        <circle cx="10" cy="6.2" r="1.1" fill="currentColor" />
-        <path d="M10 9.5V14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-      </svg>
+      <app-info-icon />
       Confidentialité
     </span>
     <span>Tout ce qui se dit en séance reste strictement confidentiel.</span>

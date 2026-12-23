@@ -33,62 +33,27 @@
 <section class="section container -wide">
   <h2 class="section-title">Comment je peux vous accompagner</h2>
   <div class="grid -cols-3 support">
-    <article>
-      <div class="support__title">
-        <span class="support__num">1</span>
-        <h3>Un espace d'écoute</h3>
-      </div>
-      <p>
-        Un lieu où déposer ce qui pèse, être entendu·e sans être jugé·e, et mettre des mots sur ce
-        qui se joue pour vous.
-      </p>
-    </article>
-    <article>
-      <div class="support__title">
-        <span class="support__num">2</span>
-        <h3>Ici et maintenant</h3>
-      </div>
-      <p>
-        La Gestalt s'intéresse à ce que vous vivez dans le présent (vos ressentis, vos relations,
-        vos façons de fonctionner) pour ouvrir de nouveaux possibles.
-      </p>
-    </article>
-    <article>
-      <div class="support__title">
-        <span class="support__num">3</span>
-        <h3>Vers plus de liberté</h3>
-      </div>
-      <p>
-        Retrouver votre capacité à choisir, à ajuster vos relations et à avancer en accord avec ce
-        qui compte vraiment pour vous.
-      </p>
-    </article>
+    @for (item of supportItems; track item.title) {
+      <app-support-item [num]="$index + 1" [title]="item.title" [text]="item.text" />
+    }
   </div>
 </section>
 
 <!-- ================= Modalités — bande teal ================= -->
 <section class="band">
   <div class="container -wide grid -cols-4 modalities">
-    <div>
-      <img class="modalities__icon" src="icon-cabinet.svg" alt="" aria-hidden="true" />
-      <div class="modalities__label">Au cabinet</div>
-      <p>{{ site.address.street }}, {{ site.address.postalCity }}<br />{{ site.address.area }}</p>
-    </div>
-    <div>
-      <img class="modalities__icon" src="icon-video.svg" alt="" aria-hidden="true" />
-      <div class="modalities__label">À distance</div>
-      <p>En téléconsultation,<br />où que vous soyez</p>
-    </div>
-    <div>
-      <img class="modalities__icon" src="icon-clock.svg" alt="" aria-hidden="true" />
-      <div class="modalities__label">Séances</div>
-      <p>Sur rendez-vous<br />{{ site.session.duration }}</p>
-    </div>
-    <div>
-      <img class="modalities__icon" src="icon-phone.svg" alt="" aria-hidden="true" />
-      <div class="modalities__label">Téléphone</div>
-      <p><a class="modalities__link" [href]="site.phoneHref">{{ site.phone }}</a></p>
-    </div>
+    <app-modality icon="icon-cabinet.svg" label="Au cabinet">
+      {{ site.address.street }}, {{ site.address.postalCity }}<br />{{ site.address.area }}
+    </app-modality>
+    <app-modality icon="icon-video.svg" label="À distance">
+      En téléconsultation,<br />où que vous soyez
+    </app-modality>
+    <app-modality icon="icon-clock.svg" label="Séances">
+      Sur rendez-vous<br />{{ site.session.duration }}
+    </app-modality>
+    <app-modality icon="icon-phone.svg" label="Téléphone">
+      <a class="modalities__link" [href]="site.phoneHref">{{ site.phone }}</a>
+    </app-modality>
   </div>
 </section>
 

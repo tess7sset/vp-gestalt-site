@@ -51,14 +51,10 @@
   font-size: 14.5px;
   line-height: 1.75;
   color: var(--color-footer-soft);
+  --school-link-color: var(--color-cream);
 }
-.mono-inline { font-family: var(--font-mono); }
-.footer__school-link {
-  color: var(--color-cream);
-  font-weight: 700;
-}
-.footer__school-link:hover { text-decoration: underline; }
 
+.mono-inline { font-family: var(--font-mono); }
 .footer__social {
   display: block;
   margin: 12px 0 0 -11px;

@@ -1,0 +1,28 @@
+.support-item { padding: 30px; }
+.support-item__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.support-item__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--color-sage);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 20px;
+}
+.support-item h3 { font-size: 22px; }
+.support-item p {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-text-soft);
+  text-align: justify;
+  hyphens: auto;
+}

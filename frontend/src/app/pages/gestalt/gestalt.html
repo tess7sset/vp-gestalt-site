@@ -1,76 +1,39 @@
 <!-- En-tête -->
-<section class="section -sm container -wide page-head">
-  <span class="eyebrow">L'approche</span>
-  <h1 class="page-head__title">La Gestalt-thérapie</h1>
-</section>
+<app-page-head eyebrow="L'approche" heading="La Gestalt-thérapie" />
 
 <!-- Qu'est-ce que la Gestalt : cadre photo + texte, la photo prend toute la hauteur du texte -->
-<section class="section container -wide gestalt-intro">
-  <div class="gestalt-intro__frame">
-    <img src="gestalt_seance.jpg" alt="Séance de Gestalt" />
-  </div>
-  <div class="gestalt-intro__body prose">
-    <h2>Qu'est-ce que la Gestalt&nbsp;?</h2>
-    <p>
-      La Gestalt-thérapie est une approche humaniste de l'accompagnement, née dans les années 1950.
-      Plutôt que de chercher seulement «&nbsp;pourquoi&nbsp;» les choses se sont passées ainsi, elle
-      s'intéresse au <strong>comment</strong>&nbsp;: comment vous vivez les situations aujourd'hui,
-      comment vous entrez en relation, comment se manifestent vos émotions et vos besoins dans
-      l'instant présent.
-    </p>
-    <p>
-      La conviction de fond de la Gestalt  est simple&nbsp;: nous existons toujours en lien avec un environnement,
-      fait de personnes, d'un contexte, d'une histoire. C'est à la frontière de ce contact, entre soi et le
-      monde, que se jouent nos difficultés… mais aussi nos ressources pour les dépasser.
-    </p>
-    <p>
-      Je pratique une <strong>Gestalt intégrative</strong>, telle qu'elle est transmise à l'<a class="footer__school-link" href="https://gestalt.fr/" target="_blank" rel="noopener noreferrer">{{ site.school }}</a>&nbsp;:
-      une approche qui associe les fondements de la Gestalt à des apports complémentaires (regard sur
-      l'attachement, pratiques de centrage et de présence, apports des neurosciences), toujours au
-      service de la personne et de son cheminement.
-    </p>
-  </div>
-</section>
+<app-photo-intro src="gestalt_seance.jpg" alt="Séance de Gestalt">
+  <h2>Qu'est-ce que la Gestalt&nbsp;?</h2>
+  <p>
+    La Gestalt-thérapie est une approche humaniste de l'accompagnement, née dans les années 1950.
+    Plutôt que de chercher seulement «&nbsp;pourquoi&nbsp;» les choses se sont passées ainsi, elle
+    s'intéresse au <strong>comment</strong>&nbsp;: comment vous vivez les situations aujourd'hui,
+    comment vous entrez en relation, comment se manifestent vos émotions et vos besoins dans
+    l'instant présent.
+  </p>
+  <p>
+    La conviction de fond de la Gestalt  est simple&nbsp;: nous existons toujours en lien avec un environnement,
+    fait de personnes, d'un contexte, d'une histoire. C'est à la frontière de ce contact, entre soi et le
+    monde, que se jouent nos difficultés… mais aussi nos ressources pour les dépasser.
+  </p>
+  <p>
+    Je pratique une <strong>Gestalt intégrative</strong>, telle qu'elle est transmise à l'<app-school-link />&nbsp;:
+    une approche qui associe les fondements de la Gestalt à des apports complémentaires (regard sur
+    l'attachement, pratiques de centrage et de présence, apports des neurosciences), toujours au
+    service de la personne et de son cheminement.
+  </p>
+</app-photo-intro>
 
 <!-- Les repères -->
 <section class="section container -wide">
   <h2 class="repere__title">Les repères de cette approche</h2>
   <div class="grid -cols-2 reperes">
-    <div class="card">
-      <h3>L'ici et maintenant</h3>
-      <p>
-        Nous partons de ce que vous ressentez et vivez dans le présent, car c'est là que le
-        changement devient possible.
-      </p>
-    </div>
-    <div class="card">
-      <h3>La conscience</h3>
-      <p>
-        Prendre conscience de ses fonctionnements, de ses émotions et de ses besoins, c'est déjà
-        commencer à retrouver de la liberté.
-      </p>
-    </div>
-    <div class="card">
-      <h3>La relation</h3>
-      <p>
-        Le lien de confiance qui se tisse au fil des séances est, en lui-même, un espace
-        d'expérience et de transformation.
-      </p>
-    </div>
-    <div class="card">
-      <h3>La responsabilité &amp; le choix</h3>
-      <p>
-        Non pas au sens de la culpabilité, mais de la capacité à reprendre du pouvoir sur sa vie, à
-        retrouver un espace de choix dans chaque situation.
-      </p>
-    </div>
-    <div class="card -sage reperes__wide">
-      <h3>L'ajustement créateur</h3>
-      <p>
-        Souvent, le changement passe par de petits ajustements plutôt que par de grands
-        bouleversements.
-      </p>
-    </div>
+    @for (repere of reperes; track repere.title) {
+      <div class="card" [class.-sage]="$last" [class.reperes__wide]="$last">
+        <h3>{{ repere.title }}</h3>
+        <p>{{ repere.text }}</p>
+      </div>
+    }
   </div>
 </section>
 
@@ -79,12 +42,9 @@
   <h2>Pour qui, pour quoi&nbsp;?</h2>
   <p>La Gestalt peut vous accompagner, notamment, lorsque vous traversez&nbsp;:</p>
   <ul class="dash-list">
-    <li>une période de transition (professionnelle, familiale, personnelle)&nbsp;;</li>
-    <li>des difficultés relationnelles ou affectives&nbsp;;</li>
-    <li>un manque de confiance ou d'estime de soi&nbsp;;</li>
-    <li>du stress, de l'anxiété, un sentiment de «&nbsp;trop-plein&nbsp;» ou de vide&nbsp;;</li>
-    <li>une épreuve, une perte, un moment de vie qui vous déborde&nbsp;;</li>
-    <li>ou tout simplement le désir de mieux vous connaître et de vivre plus en accord avec vous-même.</li>
+    @for (situation of situations; track situation) {
+      <li>{{ situation }}</li>
+    }
   </ul>
 </section>
 
@@ -105,11 +65,7 @@
 <section class="section -sm container -narrow">
   <div class="card -sage notice">
     <div class="mono notice__label">
-      <svg class="notice__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5" />
-        <circle cx="10" cy="6.2" r="1.1" fill="currentColor" />
-        <path d="M10 9.5V14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-      </svg>
+      <app-info-icon />
       Bon à savoir
     </div>
     <p>

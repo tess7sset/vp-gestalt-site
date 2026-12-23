@@ -1,0 +1,19 @@
+.modality__icon {
+  width: 60px;
+  height: 60px;
+  margin-inline: auto;
+  margin-bottom: 10px;
+}
+.modality__label {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-on-dark-eyebrow);
+}
+p {
+  margin-top: 8px;
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--color-on-dark);
+}

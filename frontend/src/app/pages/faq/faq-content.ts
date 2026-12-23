@@ -1,3 +1,5 @@
+import { nbsp } from '../../shared/nbsp';
+
 export interface FaqItem {
   readonly question: string;
   readonly answer: string;
@@ -7,10 +9,6 @@ export interface FaqSection {
   readonly title: string;
   readonly items: readonly FaqItem[];
 }
-
-/** Espaces insécables devant la ponctuation double, « € » et « h », et dans les guillemets. */
-const nbsp = (text: string): string =>
-  text.replace(/ (?=[?!:;»€])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/(\d) h\b/g, '$1\u00a0h');
 
 const item = (question: string, answer: string): FaqItem => ({
   question: nbsp(question),

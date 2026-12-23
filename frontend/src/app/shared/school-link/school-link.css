@@ -1,0 +1,5 @@
+a {
+  color: var(--school-link-color, var(--color-primary));
+  font-weight: 700;
+}
+a:hover { text-decoration: underline; }

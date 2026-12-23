@@ -1,33 +1,3 @@
-/* Intro : cadre photo à gauche, texte à droite. La grille (donc le
-   centrage du bloc entier) reste isolée à cette section : elle n'a aucun
-   effet sur le centrage des sections suivantes. */
-.gestalt-intro {
-  display: grid;
-  grid-template-columns: 250px 1fr;
-  gap: 32px;
-  align-items: stretch;
-}
-.gestalt-intro__frame {
-  border-radius: 150px;
-  overflow: hidden;
-}
-.gestalt-intro__frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-@media (max-width: 700px) {
-  .gestalt-intro {
-    grid-template-columns: 1fr;
-  }
-  .gestalt-intro__frame {
-    max-width: 320px;
-    aspect-ratio: 3 / 4;
-    margin-inline: auto;
-  }
-}
-
 .repere__title {
   font-size: 30px;
   margin-bottom: 28px;
@@ -68,11 +38,6 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   color: var(--color-primary);
-}
-.notice__icon {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
 }
 .notice p {
   margin-top: 12px;
