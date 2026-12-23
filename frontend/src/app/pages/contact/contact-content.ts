@@ -17,7 +17,7 @@ export const CONTACT_CONTENT = defineContent({
       { label: 'Téléphone', text: phone, href: phoneHref },
       { label: 'E-mail', text: email, href: `mailto:${email}` },
       { label: 'Téléconsultation', text: 'Possible sur rendez-vous' },
-      { label: 'Horaires', text: legal.hoursPlaceholder },
+      { label: 'Horaires', text: legal.hours },
     ],
     note: 'Je suis souvent en consultation : laissez-moi un message ou un SMS, je vous rappelle.',
   },

@@ -28,7 +28,7 @@ export const ABOUT_CONTENT = defineContent({
       paragraphs: [
         "Je me suis formée à la Gestalt-thérapie intégrative au sein de l'[[ecole]]. C'est une formation exigeante, qui a la particularité de commencer par un long travail sur soi : avant d'accompagner les autres, on apprend à se connaître, à traverser ses propres zones sensibles, à développer sa présence. Ce cheminement personnel est le socle sur lequel reposent ensuite les compétences que je mets au service des personnes que j'accompagne.",
       ],
-      note: SITE_INFO.legal.certificationPlaceholder,
+      note: SITE_INFO.legal.certification,
     },
     {
       title: 'Ce qui me caractérise',

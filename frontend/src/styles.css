@@ -211,7 +211,7 @@ a:hover { color: var(--color-primary-hover); }
   border: none;
   color: var(--color-on-dark);
 }
-.card.-teal h3 { color: var(--color-cream); }
+.card.-teal :is(h2, h3) { color: var(--color-cream); }
 
 /* Bande pleine largeur teal */
 .band {
